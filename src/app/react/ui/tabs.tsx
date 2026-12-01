@@ -1,19 +1,25 @@
 import * as React from 'react';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-import {cn} from '../lib/utils';
+import { cn } from '../lib/utils';
 
 export const Tabs = TabsPrimitive.Root;
 
-export function TabsList({className, ...props}: React.ComponentProps<typeof TabsPrimitive.List>) {
+export function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
   return (
     <TabsPrimitive.List
-      className={cn('inline-flex h-9 items-center justify-center rounded-lg bg-mist p-1 text-ink-soft', className)}
+      className={cn(
+        'inline-flex h-9 items-center justify-center rounded-lg bg-mist p-1 text-ink-soft',
+        className,
+      )}
       {...props}
     />
   );
 }
 
-export function TabsTrigger({className, ...props}: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
+export function TabsTrigger({
+  className,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.Trigger>) {
   return (
     <TabsPrimitive.Trigger
       className={cn(
@@ -25,7 +31,10 @@ export function TabsTrigger({className, ...props}: React.ComponentProps<typeof T
   );
 }
 
-export function TabsContent({className, ...props}: React.ComponentProps<typeof TabsPrimitive.Content>) {
+export function TabsContent({
+  className,
+  ...props
+}: React.ComponentProps<typeof TabsPrimitive.Content>) {
   return (
     <TabsPrimitive.Content
       className={cn('mt-3 outline-none focus-visible:ring-2 focus-visible:ring-blue/60', className)}

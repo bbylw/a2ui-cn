@@ -1,11 +1,14 @@
 import * as React from 'react';
 import * as SliderPrimitive from '@radix-ui/react-slider';
-import {cn} from '../lib/utils';
+import { cn } from '../lib/utils';
 
-export function Slider({className, ...props}: React.ComponentProps<typeof SliderPrimitive.Root>) {
+export function Slider({ className, ...props }: React.ComponentProps<typeof SliderPrimitive.Root>) {
   return (
     <SliderPrimitive.Root
-      className={cn('relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50', className)}
+      className={cn(
+        'relative flex w-full touch-none select-none items-center data-[disabled]:opacity-50',
+        className,
+      )}
       {...props}
     >
       <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-line-cool">

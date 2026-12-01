@@ -14,7 +14,9 @@ export class App implements OnDestroy {
   protected readonly scrollPct = signal(0);
   protected readonly scrollRatio = computed(() => this.scrollPct() / 100);
   protected readonly supportsScrollTimeline =
-    typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('animation-timeline', 'scroll()');
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('animation-timeline', 'scroll()');
 
   private readonly router = inject(Router);
   protected readonly currentPath = signal(this.router.url.split(/[?#]/)[0]);
@@ -38,7 +40,7 @@ export class App implements OnDestroy {
     if (e.key === 'Escape') this.menuOpen.set(false);
   };
 
-  private readonly routerSub = this.router.events.subscribe(e => {
+  private readonly routerSub = this.router.events.subscribe((e) => {
     if (e instanceof NavigationEnd) {
       this.menuOpen.set(false);
       this.currentPath.set(this.router.url.split(/[?#]/)[0]);
@@ -59,7 +61,7 @@ export class App implements OnDestroy {
   }
 
   protected toggleMenu(): void {
-    this.menuOpen.update(v => !v);
+    this.menuOpen.update((v) => !v);
   }
 
   protected closeMenu(): void {

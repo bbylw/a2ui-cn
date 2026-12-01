@@ -1,4 +1,4 @@
-import {Injectable, signal} from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 export interface ActionEntry {
   id: number;
@@ -10,7 +10,7 @@ export interface ActionEntry {
   from: 'angular' | 'react';
 }
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class ActionLogService {
   readonly entries = signal<ActionEntry[]>([]);
   private nextId = 1;
@@ -25,7 +25,7 @@ export class ActionLogService {
       context: (action?.['context'] ?? {}) as Record<string, unknown>,
       from,
     };
-    this.entries.update(list => [entry, ...list].slice(0, 24));
+    this.entries.update((list) => [entry, ...list].slice(0, 24));
   }
 
   clear(): void {

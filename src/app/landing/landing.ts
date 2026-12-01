@@ -1,10 +1,10 @@
-import {Component} from '@angular/core';
-import {Hero} from './hero';
-import {Philosophy} from './philosophy';
-import {Pipeline} from './pipeline';
-import {DualRenderer} from './dual-renderer';
-import {ProtocolPeek} from './protocol-peek';
-import {Ecosystem} from './ecosystem';
+import { Component } from '@angular/core';
+import { Hero } from './hero';
+import { Philosophy } from './philosophy';
+import { Pipeline } from './pipeline';
+import { DualRenderer } from './dual-renderer';
+import { ProtocolPeek } from './protocol-peek';
+import { Ecosystem } from './ecosystem';
 
 @Component({
   selector: 'app-landing',

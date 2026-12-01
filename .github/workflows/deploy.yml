@@ -21,27 +21,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.5
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
 
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
           node-version: 26
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: Type check
-        run: bun run check
+        run: pnpm run check
 
       - name: Run tests
-        run: bun run test:ci
+        run: pnpm run test:ci
 
       - name: Build
-        run: bun run build
+        run: pnpm run build
 
       - name: SPA 404 fallback for GitHub Pages
         run: cp dist/a2ui-cn/browser/index.html dist/a2ui-cn/browser/404.html

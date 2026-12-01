@@ -1,8 +1,18 @@
-import {AfterViewInit, Component, OnDestroy, computed, effect, inject, signal, viewChild, ElementRef} from '@angular/core';
-import {RouterLink} from '@angular/router';
-import {A2uiRendererService, SurfaceComponent} from '@a2ui/angular';
-import {SCENARIOS, messageType} from '../core/scenarios';
-import {RevealDirective} from '../shared/reveal.directive';
+import {
+  AfterViewInit,
+  Component,
+  OnDestroy,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+  ElementRef,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
+import { SCENARIOS, messageType } from '../core/scenarios';
+import { RevealDirective } from '../shared/reveal.directive';
 
 const TYPE_COLOR: Record<string, string> = {
   createSurface: 'bg-blue-bright/15 text-blue-glow border-blue-bright/30',
@@ -34,18 +44,22 @@ export class Hero implements AfterViewInit, OnDestroy {
     })),
   );
   protected readonly renderers = [
-    {name: 'React', dot: 'bg-blue-bright'},
-    {name: 'Angular', dot: 'bg-red'},
-    {name: 'Lit', dot: 'bg-blue-glow'},
-    {name: 'Flutter', dot: 'bg-blue'},
-    {name: 'SwiftUI', dot: 'bg-amber'},
-    {name: 'Compose', dot: 'bg-green'},
+    { name: 'React', dot: 'bg-blue-bright' },
+    { name: 'Angular', dot: 'bg-red' },
+    { name: 'Lit', dot: 'bg-blue-glow' },
+    { name: 'Flutter', dot: 'bg-blue' },
+    { name: 'SwiftUI', dot: 'bg-amber' },
+    { name: 'Compose', dot: 'bg-green' },
   ];
   protected readonly stats = [
-    {value: '6', label: '官方渲染器', detail: 'React · Angular · Lit · Flutter · SwiftUI · Compose'},
-    {value: '3', label: 'Agent SDK 语言', detail: 'TypeScript · Python · Dart'},
-    {value: '18', label: '基础目录组件', detail: '排版 · 容器 · 表单 · 导航 · 媒体'},
-    {value: '15', label: '标准内置函数', detail: '校验 · 格式化 · 数学 · 逻辑'},
+    {
+      value: '6',
+      label: '官方渲染器',
+      detail: 'React · Angular · Lit · Flutter · SwiftUI · Compose',
+    },
+    { value: '3', label: 'Agent SDK 语言', detail: 'TypeScript · Python · Dart' },
+    { value: '18', label: '基础目录组件', detail: '排版 · 容器 · 表单 · 导航 · 媒体' },
+    { value: '15', label: '标准内置函数', detail: '校验 · 格式化 · 数学 · 逻辑' },
   ];
   protected readonly statValues = signal<number[]>(this.stats.map(() => 0));
 
@@ -68,17 +82,17 @@ export class Hero implements AfterViewInit, OnDestroy {
     const statsEl = this.statsBox()?.nativeElement;
     if (!statsEl) return;
     if (typeof IntersectionObserver === 'undefined') {
-      this.statValues.set(this.stats.map(s => Number(s.value)));
+      this.statValues.set(this.stats.map((s) => Number(s.value)));
       return;
     }
     this.statsObserver = new IntersectionObserver(
-      entries => {
-        if (entries.some(e => e.isIntersecting)) {
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
           this.statsObserver?.disconnect();
           this.startCount();
         }
       },
-      {threshold: 0.4},
+      { threshold: 0.4 },
     );
     this.statsObserver.observe(statsEl);
   }
@@ -88,11 +102,13 @@ export class Hero implements AfterViewInit, OnDestroy {
     clearTimeout(this.timer);
     cancelAnimationFrame(this.countRaf);
     this.statsObserver?.disconnect();
-    this.renderer.processMessages([{version: '1.0', deleteSurface: {surfaceId: 'flight-demo'}}]);
+    this.renderer.processMessages([
+      { version: '1.0', deleteSurface: { surfaceId: 'flight-demo' } },
+    ]);
   }
 
   private startCount(): void {
-    const targets = this.stats.map(s => Number(s.value));
+    const targets = this.stats.map((s) => Number(s.value));
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       this.statValues.set(targets);
       return;
@@ -101,21 +117,23 @@ export class Hero implements AfterViewInit, OnDestroy {
     const frame = (t: number) => {
       const p = Math.min(1, (t - t0) / 900);
       const eased = 1 - Math.pow(1 - p, 3);
-      this.statValues.set(targets.map(v => Math.round(v * eased)));
+      this.statValues.set(targets.map((v) => Math.round(v * eased)));
       if (p < 1) this.countRaf = requestAnimationFrame(frame);
     };
     this.countRaf = requestAnimationFrame(frame);
   }
 
   protected togglePlay(): void {
-    this.playing.update(v => !v);
+    this.playing.update((v) => !v);
     if (this.playing()) this.schedule(300);
     else clearTimeout(this.timer);
   }
 
   protected replay(): void {
     clearTimeout(this.timer);
-    this.renderer.processMessages([{version: '1.0', deleteSurface: {surfaceId: 'flight-demo'}}]);
+    this.renderer.processMessages([
+      { version: '1.0', deleteSurface: { surfaceId: 'flight-demo' } },
+    ]);
     this.step.set(0);
     this.playing.set(true);
     this.schedule(400);
@@ -147,7 +165,9 @@ export class Hero implements AfterViewInit, OnDestroy {
     } else {
       this.timer = setTimeout(() => {
         if (this.destroyed || !this.playing()) return;
-        this.renderer.processMessages([{version: '1.0', deleteSurface: {surfaceId: 'flight-demo'}}]);
+        this.renderer.processMessages([
+          { version: '1.0', deleteSurface: { surfaceId: 'flight-demo' } },
+        ]);
         this.step.set(0);
         this.schedule(600);
       }, 5000);

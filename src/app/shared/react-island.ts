@@ -8,9 +8,9 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import type {Root} from 'react-dom/client';
-import type {ComponentType, createElement as createElementType} from 'react';
-import {resolveModuleExport} from '../core/module-export';
+import type { Root } from 'react-dom/client';
+import type { ComponentType, createElement as createElementType } from 'react';
+import { resolveModuleExport } from '../core/module-export';
 
 type IslandKind = 'surface' | 'playground';
 
@@ -75,11 +75,11 @@ export class ReactIsland implements AfterViewInit, OnChanges, OnDestroy {
     const reactDom = resolveModuleExport(reactDomMod, 'createRoot');
     const react = resolveModuleExport(reactMod, 'createElement');
     this.createElement = react.createElement;
-    this.component = (
-      kind === 'playground'
-        ? (mod as typeof import('../react/playground')).Playground
-        : (mod as typeof import('../react/surface-demo')).SurfaceDemo
-    ) as unknown as ComponentType<Record<string, unknown>>;
+    this.component = (kind === 'playground'
+      ? (mod as typeof import('../react/playground')).Playground
+      : (mod as typeof import('../react/surface-demo')).SurfaceDemo) as unknown as ComponentType<
+      Record<string, unknown>
+    >;
     this.root = reactDom.createRoot(this.host().nativeElement);
     this.render();
   }

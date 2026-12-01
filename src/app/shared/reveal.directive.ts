@@ -1,4 +1,4 @@
-import {AfterViewInit, Directive, ElementRef, OnDestroy, inject, input} from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, OnDestroy, inject, input } from '@angular/core';
 
 const VARIANTS = ['scale', 'fade', 'mask'];
 
@@ -6,7 +6,10 @@ const VARIANTS = ['scale', 'fade', 'mask'];
   selector: '[appReveal]',
 })
 export class RevealDirective implements AfterViewInit, OnDestroy {
-  readonly config = input('', {alias: 'appReveal', transform: (v: number | string) => String(v ?? '')});
+  readonly config = input('', {
+    alias: 'appReveal',
+    transform: (v: number | string) => String(v ?? ''),
+  });
   private readonly el = inject(ElementRef<HTMLElement>);
   private observer?: IntersectionObserver;
 
@@ -24,7 +27,7 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
       return;
     }
     this.observer = new IntersectionObserver(
-      entries => {
+      (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.96) {
             node.classList.add('is-visible');
@@ -32,7 +35,7 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
           }
         }
       },
-      {threshold: 0.06, rootMargin: '0px 0px -4% 0px'},
+      { threshold: 0.06, rootMargin: '0px 0px -4% 0px' },
     );
     this.observer.observe(node);
   }

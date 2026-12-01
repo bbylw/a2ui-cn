@@ -1,6 +1,6 @@
-import {TestBed} from '@angular/core/testing';
-import {provideRouter} from '@angular/router';
-import {NotFoundPage} from './not-found';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { NotFoundPage } from './not-found';
 
 describe('NotFoundPage', () => {
   beforeEach(async () => {

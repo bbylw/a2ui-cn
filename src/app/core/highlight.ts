@@ -7,7 +7,8 @@ function span(cls: string, text: string): string {
 }
 
 function highlightJson(code: string): string {
-  const re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false)\b|\bnull\b|-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b|[{}\[\],:]/g;
+  const re =
+    /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false)\b|\bnull\b|-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b|[{}\[\],:]/g;
   let out = '';
   let last = 0;
   for (const m of code.matchAll(re)) {
@@ -32,10 +33,11 @@ function highlightJson(code: string): string {
 function highlightShell(code: string): string {
   return code
     .split('\n')
-    .map(line => {
+    .map((line) => {
       const trimmed = line.trimStart();
       if (trimmed.startsWith('#')) return span('tok-com', line);
-      const re = /("(?:\\.|[^"\\])*"|'[^']*')|(\s--?[\w-]+)|(\b(?:npm|npx|bun|pip|flutter|dart|git|cd|yarn|ng|python|uv|curl|export)\b)/g;
+      const re =
+        /("(?:\\.|[^"\\])*"|'[^']*')|(\s--?[\w-]+)|(\b(?:npm|npx|bun|pip|flutter|dart|git|cd|yarn|ng|python|uv|curl|export)\b)/g;
       let out = '';
       let last = 0;
       for (const m of line.matchAll(re)) {
@@ -54,7 +56,8 @@ const TS_KEYWORDS =
   /\b(?:import|from|export|const|let|var|new|class|extends|implements|return|function|async|await|if|else|for|of|in|readonly|interface|type|satisfies|as|void|this|true|false|null|undefined|default|override|protected|private|public|static|get|set|yield|throw|try|catch|switch|case|break|continue|typeof|keyof|declare)\b/;
 
 function highlightTs(code: string): string {
-  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(@[\w.]+)|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)/g;
+  const re =
+    /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(@[\w.]+)|\b(\d+(?:\.\d+)?)\b|([A-Za-z_$][\w$]*)(?=\s*\()|([A-Za-z_$][\w$]*)/g;
   let out = '';
   let last = 0;
   for (const m of code.matchAll(re)) {

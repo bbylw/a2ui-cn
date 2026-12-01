@@ -1,5 +1,5 @@
-import {Directive, ElementRef, OnDestroy, inject} from '@angular/core';
-import {NavigationEnd, Router} from '@angular/router';
+import { Directive, ElementRef, OnDestroy, inject } from '@angular/core';
+import { NavigationEnd, Router } from '@angular/router';
 
 /**
  * Post-render enhancements for docs bodies:
@@ -7,11 +7,11 @@ import {NavigationEnd, Router} from '@angular/router';
  * - wraps tables in a scroll container so wide tables scroll inside the column
  *   instead of squeezing columns to one character on narrow screens.
  */
-@Directive({selector: '[appDocEnhance]'})
+@Directive({ selector: '[appDocEnhance]' })
 export class DocEnhanceDirective implements OnDestroy {
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly router = inject(Router);
-  private readonly sub = this.router.events.subscribe(e => {
+  private readonly sub = this.router.events.subscribe((e) => {
     if (e instanceof NavigationEnd) setTimeout(() => this.decorate());
   });
   private readonly onResize = () => this.syncTableFocus();
@@ -23,7 +23,7 @@ export class DocEnhanceDirective implements OnDestroy {
       this.decorate();
       this.observeContent();
     });
-    window.addEventListener('resize', this.onResize, {passive: true});
+    window.addEventListener('resize', this.onResize, { passive: true });
   }
 
   ngOnDestroy(): void {
@@ -38,7 +38,7 @@ export class DocEnhanceDirective implements OnDestroy {
       if (this.isDecorating) return;
       this.decorate();
     });
-    this.observer.observe(this.host.nativeElement, {childList: true, subtree: true});
+    this.observer.observe(this.host.nativeElement, { childList: true, subtree: true });
   }
 
   private decorate(): void {
@@ -53,7 +53,9 @@ export class DocEnhanceDirective implements OnDestroy {
   }
 
   private anchorHeadings(): void {
-    const headings = this.host.nativeElement.querySelectorAll<HTMLElement>('.doc-prose h2[id], .doc-prose h3[id]');
+    const headings = this.host.nativeElement.querySelectorAll<HTMLElement>(
+      '.doc-prose h2[id], .doc-prose h3[id]',
+    );
     for (const heading of headings) {
       if (heading.querySelector('.doc-anchor')) continue;
       const anchor = document.createElement('a');
@@ -63,26 +65,31 @@ export class DocEnhanceDirective implements OnDestroy {
       anchor.setAttribute('aria-label', '链接到本节：' + (heading.textContent ?? '').trim());
       anchor.textContent = '#';
       let copiedTimer: ReturnType<typeof setTimeout> | undefined;
-      anchor.addEventListener('click', e => {
+      anchor.addEventListener('click', (e) => {
         e.preventDefault();
-        void this.router.navigate([], {fragment: heading.id});
+        void this.router.navigate([], { fragment: heading.id });
         const fullUrl = new URL(anchor.href, window.location.origin).href;
-        void navigator.clipboard?.writeText(fullUrl).then(() => {
-          clearTimeout(copiedTimer);
-          anchor.dataset['copied'] = 'true';
-          anchor.textContent = '✓';
-          copiedTimer = setTimeout(() => {
-            delete anchor.dataset['copied'];
-            anchor.textContent = '#';
-          }, 1400);
-        }).catch(() => undefined);
+        void navigator.clipboard
+          ?.writeText(fullUrl)
+          .then(() => {
+            clearTimeout(copiedTimer);
+            anchor.dataset['copied'] = 'true';
+            anchor.textContent = '✓';
+            copiedTimer = setTimeout(() => {
+              delete anchor.dataset['copied'];
+              anchor.textContent = '#';
+            }, 1400);
+          })
+          .catch(() => undefined);
       });
       heading.appendChild(anchor);
     }
   }
 
   private wrapTables(): void {
-    for (const table of this.host.nativeElement.querySelectorAll<HTMLTableElement>('.doc-prose table')) {
+    for (const table of this.host.nativeElement.querySelectorAll<HTMLTableElement>(
+      '.doc-prose table',
+    )) {
       const parent = table.parentElement;
       if (!parent || parent.classList.contains('doc-table-scroll')) continue;
       const scroller = document.createElement('div');
@@ -94,7 +101,9 @@ export class DocEnhanceDirective implements OnDestroy {
 
   /** 溢出的表才可聚焦,避免给短表平白多加 Tab 停靠点 */
   private syncTableFocus(): void {
-    for (const scroller of this.host.nativeElement.querySelectorAll<HTMLElement>('.doc-table-scroll')) {
+    for (const scroller of this.host.nativeElement.querySelectorAll<HTMLElement>(
+      '.doc-table-scroll',
+    )) {
       const overflows = scroller.scrollWidth > scroller.clientWidth + 1;
       if (overflows && scroller.tabIndex !== 0) {
         scroller.tabIndex = 0;

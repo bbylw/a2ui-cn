@@ -1,9 +1,9 @@
-import {SCENARIOS, messageType, scenarioById} from './scenarios';
+import { SCENARIOS, messageType, scenarioById } from './scenarios';
 
 describe('scenarios', () => {
   it('exposes non-empty scenarios with unique ids', () => {
     expect(SCENARIOS.length).toBeGreaterThan(0);
-    expect(new Set(SCENARIOS.map(s => s.id)).size).toBe(SCENARIOS.length);
+    expect(new Set(SCENARIOS.map((s) => s.id)).size).toBe(SCENARIOS.length);
     for (const scenario of SCENARIOS) {
       expect(scenario.messages.length).toBeGreaterThan(0);
     }
@@ -34,7 +34,7 @@ describe('scenarios', () => {
       'callAgentFunction',
     ];
     for (const type of types) {
-      expect(messageType({[type]: {}})).toBe(type);
+      expect(messageType({ [type]: {} })).toBe(type);
     }
     expect(messageType({})).toBe('unknown');
   });

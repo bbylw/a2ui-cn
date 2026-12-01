@@ -15,22 +15,22 @@
 | 依赖    | 版本                                                            |
 | ------- | --------------------------------------------------------------- |
 | Node.js | `^22.22.3` 或 `^24.15.0` 或 `>=26.0.0`（Angular 22 的硬性要求） |
-| bun     | 1.4+                                                            |
+| pnpm    | 12+                                                             |
 
-> 本项目统一使用 **bun** 作为包管理器与脚本运行器，不使用 npm。
+> 本项目统一使用 **pnpm** 作为包管理器与脚本运行器，不使用 npm 或 bun。
 
 ## 常用命令
 
 ```bash
-bun install                 # 安装依赖（bun.lock 已提交）
-bun run start               # 开发服务器 http://localhost:4200/
-bun run build               # 生产构建，产物在 dist/a2ui-cn/browser
-bun run watch               # 开发模式增量构建
-bun run test                # 单元测试（watch 模式）
-bun run test:ci             # 单元测试单次运行
-bun run check               # TypeScript 类型检查（不产出文件）
-bun run format              # Prettier 格式化
-bun run format:check        # 检查格式，适合 CI
+pnpm install                # 安装依赖（pnpm-lock.yaml 已提交）
+pnpm run start              # 开发服务器 http://localhost:4200/
+pnpm run build              # 生产构建，产物在 dist/a2ui-cn/browser
+pnpm run watch              # 开发模式增量构建
+pnpm run test               # 单元测试（watch 模式）
+pnpm run test:ci            # 单元测试单次运行
+pnpm run check              # TypeScript 类型检查（不产出文件）
+pnpm run format             # Prettier 格式化
+pnpm run format:check       # 检查格式，适合 CI
 ```
 
 ## 目录结构
@@ -54,7 +54,6 @@ src/app/
 
 ## 已知事项
 
-- 上游 `@a2ui/angular@0.14.0` 的 `peerDependencies` 仍声明 `@angular/core ^21.2.5`，`@a2ui/markdown-it@0.2.2` 仍声明 `@a2ui/web_core ^0.14.0`；当前 npm 上这两个包尚无更新的发布版。本站使用 Angular 22.2 + `web_core` 0.15.0，构建与运行均已验证通过，属于上游元数据滞后。**当前决策：等待上游发布修正版**——不使用 `overrides` 掩盖警告，也不降级 Angular；升级 A2UI 或 Angular 时重新核对官方支持矩阵与 peer 范围。
 - `react`、`react-dom`、`scheduler`、`validate-color` 为 CommonJS 依赖，已在 `angular.json` 的 `allowedCommonJsDependencies` 中登记，避免构建警告并明确优化边界。
 - 中文字体 `@fontsource-variable/noto-sans-sc` 按 unicode-range 分成 101 个 woff2 分片，`dist` 体积较大属正常现象；浏览器只下载页面实际用到的分片。
 

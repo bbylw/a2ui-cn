@@ -1,6 +1,6 @@
 /dist
 /.angular
 /node_modules
-/bun.lock
+/pnpm-lock.yaml
 /3rdpartylicenses.txt
 *.woff2

@@ -12,9 +12,10 @@ _A2UI 能表达的界面组合示例。_
 
 - [主站](https://a2ui.org)。
 - 在浏览器中用 [A2UI Composer](https://a2ui-project.github.io/composer/) 试用。
-- [支持的渲染器](https://a2ui.org/reference/renderers/)。
-- [支持的智能体](https://a2ui.org/reference/agents/)。
+- [支持的渲染器](https://a2ui.org/concepts/sdks/#renderer-sdk)。
+- [支持的智能体](https://a2ui.org/concepts/sdks/#agent-sdk)。
 - [协议规范](https://a2ui.org/specification/v1.0-a2ui/)。
+- [路线图](https://a2ui.org/roadmap/)。
 
 ## 简介
 
@@ -86,12 +87,12 @@ A2UI 的架构由贯穿全栈的多层组成，把智能体与应用连接起来
 
 ### Dart 与 Flutter
 
-| 包                                                                                | 说明                                                             | 版本                                                                                           |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [a2ui_core](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_core/)       | 面向渲染器与智能体的协议消息、数据模型、数据绑定与表达式。       | [![pub](https://img.shields.io/pub/v/a2ui_core.svg)](https://pub.dev/packages/a2ui_core)       |
-| [a2ui_agent](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_agent/)     | Agent SDK：协商目录、生成提示词与技能，并把模型输出编译为 A2UI。 | [![pub](https://img.shields.io/pub/v/a2ui_agent.svg)](https://pub.dev/packages/a2ui_agent)     |
-| [a2ui_flutter](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_flutter/) | Flutter 渲染器。                                                 | [![pub](https://img.shields.io/pub/v/a2ui_flutter.svg)](https://pub.dev/packages/a2ui_flutter) |
-| [a2ui_cli](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_cli/)         | 开发者工具，从目录生成类型安全的组件代码。                       | [GitHub Releases](https://github.com/a2ui-project/a2ui/releases)                               |
+| 包                                                                                | 说明                                                       | 版本                                                                                           |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [a2ui_core](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_core/)       | 面向渲染器与智能体的协议消息、数据模型、数据绑定与表达式。 | [![pub](https://img.shields.io/pub/v/a2ui_core.svg)](https://pub.dev/packages/a2ui_core)       |
+| [a2ui_agent](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_agent/)     | Agent SDK：协商目录、生成提示词，并把模型输出编译为 A2UI。 | [![pub](https://img.shields.io/pub/v/a2ui_agent.svg)](https://pub.dev/packages/a2ui_agent)     |
+| [a2ui_flutter](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_flutter/) | Flutter 渲染器。                                           | [![pub](https://img.shields.io/pub/v/a2ui_flutter.svg)](https://pub.dev/packages/a2ui_flutter) |
+| [a2ui_cli](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_cli/)         | 开发者工具，校验目录 schema 并生成类型安全的组件代码。     | [GitHub Releases](https://github.com/a2ui-project/a2ui/releases)                               |
 
 ### Swift
 
@@ -104,14 +105,17 @@ Swift 库通过 Swift Package Manager 从仓库根目录的 [Package.swift](http
 
 ## 路线图
 
-- **协议 v1.1**：我们正在收集 A2UI 协议下一版的需求。
-- **推理**：支持决策模型（如 Jev）。
-- **模板**：跨框架模板引擎与一组标准原语，用于渲染可复用的富 UI 组件。
-- **沙箱化逻辑**：为 A2UI 组件安全附加逻辑的方式。
-- **Agent SDK**：技能生成、更好的诊断信息，以及与更多智能体框架的集成。
-- **评测（Evals）**：一套评估生成界面质量的工具。
-- **MCP Apps**：在 A2UI 中嵌入 MCP Apps，以及把 A2UI 体验嵌入 MCP Apps。
-- **CLI**：Schema 校验、代码生成、本地预览，以及与编码智能体的集成。
+[A2UI 路线图](https://a2ui.org/roadmap/)跟踪构建与演进智能体 UI 的五阶段工作流：
+
+| 阶段                                                                        | 现已可用                                                                                                                                                                                                               | 规划中                                                                                                                     |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [构建（Build）](https://a2ui.org/roadmap/#build-cross-platform-components)  | JSON Schema 目录、基础目录、官方渲染器、Universal Web Components、[`a2ui codegen` 与 `a2ui lint`](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_cli/)，以及 Composer。                                      | 声明式设计系统原语、跨平台运行时模板引擎，以及共享组件逻辑的沙箱。                                                         |
+| [配置（Configure）](https://a2ui.org/roadmap/#configure-your-agents)        | Python 与 TypeScript 中的技能生成（`SkillGenerator`）、目录协商、可替换推理格式（如 Express）、实时 surface 校验，以及 ADK 与 A2A 集成。                                                                               | 官方支持决策模型（如 [Jev](https://docs.typesafe.ai/)）、更清晰的技能生成诊断信息、Dart 技能生成，以及更多智能体框架集成。 |
+| [评测（Evaluate）](https://a2ui.org/roadmap/#evaluate-gen-ui-quality)       | Inspect AI [`eval/`](https://github.com/a2ui-project/a2ui/tree/main/eval/) 评测套件（schema 检查、断言与 LLM 评判器）及推理格式基准测试。                                                                              | 面向自定义智能体与目录的评测指南与工具，支持确定性规则、可配置 LLM 评判器与工具使用评判器。                                |
+| [分发（Distribute）](https://a2ui.org/roadmap/#distribute-across-platforms) | Web、桌面与移动端渲染器、[在 MCP Apps 中渲染 A2UI](https://a2ui.org/guides/a2ui-in-mcp-apps/)，以及通过 [`@a2ui/catalog-mcp`](https://github.com/a2ui-project/a2ui/tree/main/typescript/catalogs/mcp/) 嵌入 MCP Apps。 | 当 A2UI 运行在 MCP App 内部时与 MCP 宿主共享状态，以及面向 AI 助手与即时通讯应用的集成指南。                               |
+| [监控（Monitor）](https://a2ui.org/roadmap/#monitor-and-evolve)             | 渲染器发往智能体的用户动作（action）与函数结果消息。                                                                                                                                                                   | 日志记录指南与反馈闭环，将使用信号转化为组件迭代。                                                                         |
+
+[A2UI CLI](https://github.com/a2ui-project/a2ui/tree/main/dart/a2ui_cli/) 目前覆盖构建阶段，后续将逐步覆盖全部五个阶段，让你或编码智能体都能在终端中完成整个工作流。[A2UI 编码智能体技能](https://github.com/a2ui-project/a2ui/blob/main/skills/a2ui/SKILL.md)可教会编码智能体使用 A2UI。协议与工具链同步演进，版本状态记录在 [`specification/versions.json`](https://github.com/a2ui-project/a2ui/blob/main/specification/versions.json)，新特性提案在 [GitHub Discussions](https://github.com/a2ui-project/a2ui/discussions) 中讨论。
 
 ## 贡献
 

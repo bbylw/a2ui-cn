@@ -1,4 +1,4 @@
-import {highlight} from './highlight';
+import { highlight } from './highlight';
 
 describe('highlight', () => {
   it('escapes HTML so code can never inject markup', () => {

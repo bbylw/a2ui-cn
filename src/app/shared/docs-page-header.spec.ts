@@ -1,7 +1,7 @@
-import {Component} from '@angular/core';
-import {TestBed} from '@angular/core/testing';
-import {provideRouter} from '@angular/router';
-import {DocsPageHeader} from './docs-page-header';
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { DocsPageHeader } from './docs-page-header';
 
 @Component({
   imports: [DocsPageHeader],
@@ -41,7 +41,7 @@ describe('DocsPageHeader', () => {
 
     expect(el.querySelector('header a[href="/docs/catalogs"]')?.textContent).toContain('站内链接');
     expect(el.querySelector('header strong')?.textContent).toContain('强调');
-    const paragraphs = [...el.querySelectorAll('header p')].map(p => p.textContent ?? '');
-    expect(paragraphs.some(text => text.includes('正文描述'))).toBe(true);
+    const paragraphs = [...el.querySelectorAll('header p')].map((p) => p.textContent ?? '');
+    expect(paragraphs.some((text) => text.includes('正文描述'))).toBe(true);
   });
 });

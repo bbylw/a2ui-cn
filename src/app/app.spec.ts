@@ -1,6 +1,6 @@
-import {TestBed} from '@angular/core/testing';
-import {provideRouter} from '@angular/router';
-import {App} from './app';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -31,11 +31,11 @@ describe('App', () => {
     await fixture.whenStable();
     // menuOpen is protected; narrow the type locally to exercise the keyboard handler.
     const app = fixture.componentInstance as unknown as {
-      menuOpen: {(): boolean; set(value: boolean): void};
+      menuOpen: { (): boolean; set(value: boolean): void };
     };
 
     app.menuOpen.set(true);
-    window.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}));
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(app.menuOpen()).toBe(false);
   });
 });
