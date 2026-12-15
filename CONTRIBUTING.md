@@ -6,7 +6,7 @@
 > 的中文翻译，介绍 A2UI 项目本身，按上游内容同步、不要按本站语境改写。**本站**的开发与维护说明放在本文件。
 
 - 基于 **Angular 22** 构建，通过 React Island 在页面内挂载 **React 19** 渲染器，用同一份 A2UI v1.0 消息流同时驱动 `@a2ui/angular` 与 `@a2ui/react` 两套渲染器，便于直观对比。样式使用 Tailwind CSS 4。
-- 36 篇中文文档，覆盖协议、Schema、目录、数据绑定、Action、MCP 集成与 v1.0 / v0.9.1 规范。
+- 41 篇中文文档，覆盖协议、Schema、目录、数据绑定、Action、MCP 集成、决策模型与 v1.0 / v0.9.1 规范。
 - **Playground**：逐条播放协议消息、单步 / 跳转 / 循环、编辑自定义 JSON、查看 action 回传日志。
 - 内容基于 [a2ui.org](https://a2ui.org/) 官方文档整理，协议本身为 Apache-2.0。
 
@@ -40,7 +40,7 @@ src/app/
   core/           # 示例消息场景、action 日志、代码高亮
   shared/         # React Island 桥接、代码块、滚动揭示、文档锚点与标题策略
   landing/        # 首页各区块（含双渲染器演示）
-  docs/           # 文档布局与 36 个页面组件（全部按路由懒加载）
+  docs/           # 文档布局与 41 个页面组件（全部按路由懒加载）
   react/          # React 侧的 Playground、Surface 预览与 UI 组件
   app.routes.ts   # 路由表
   app.config.ts   # Angular providers 与 A2UI 配置

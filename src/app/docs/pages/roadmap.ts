@@ -61,17 +61,18 @@ import { RouterLink } from '@angular/router';
         <li>
           Google ADK 与 A2A 集成；其他服务器见<a routerLink="/docs/agent-sdk">Agent 集成</a>。
         </li>
+        <li>
+          实验性：Python 包 <code>a2ui-agent-experimental</code> 将 LLM
+          构建界面时的布局决策委托给决策模型 （如 Google 的 <code>gemini-decision-1</code> 或
+          TypeSafe 的
+          <a href="https://docs.typesafe.ai/" target="_blank" rel="noopener">Jev</a>），通过
+          <code>DecisionFormat</code> 推理格式逐项或整体执行。详见
+          <a routerLink="/docs/decision-models">使用决策模型</a>。
+        </li>
       </ul>
       <p><strong>规划中：</strong></p>
       <ul>
-        <li>
-          决策模型（如 TypeSafe 的 Jev）作为官方推理格式：类型化的布局决策取代逐 token
-          生成，布局决策最快可提升 80 倍。参考
-          <a href="https://github.com/apparite/jev2ui" target="_blank" rel="noopener">jev2ui</a> 与
-          Google Developers Blog 的基准文章。
-        </li>
         <li>技能生成器更清晰的错误处理与诊断。</li>
-        <li>Dart Agent SDK 的技能生成（尚不支持）。</li>
         <li>更多智能体框架集成。</li>
       </ul>
 

@@ -27,6 +27,7 @@ const NAV: DocGroup[] = [
     title: '入门',
     links: [
       { path: '/docs', label: '简介' },
+      { path: '/docs/when-to-use', label: '何时使用 A2UI' },
       { path: '/docs/quickstart', label: '快速开始' },
       { path: '/docs/walkthrough', label: '分步详解' },
     ],
@@ -50,6 +51,8 @@ const NAV: DocGroup[] = [
     links: [
       { path: '/docs/renderers', label: '客户端集成' },
       { path: '/docs/agent-sdk', label: 'Agent 集成' },
+      { path: '/docs/extending-agent-sdk', label: '扩展 Agent SDK' },
+      { path: '/docs/decision-models', label: '使用决策模型' },
       { path: '/docs/define-catalog', label: '定义目录' },
       { path: '/docs/macros', label: '使用宏' },
       { path: '/docs/mcp', label: 'MCP 总览' },
@@ -66,6 +69,7 @@ const NAV: DocGroup[] = [
       { path: '/docs/built-with', label: 'Built with A2UI' },
       { path: '/docs/roadmap', label: '路线图' },
       { path: '/docs/ecosystem', label: '社区项目' },
+      { path: '/docs/extensions', label: 'Agent SDK 扩展' },
       { path: '/docs/get-help', label: '获取帮助' },
     ],
   },
@@ -76,6 +80,7 @@ const NAV: DocGroup[] = [
       { path: '/docs/spec-v1-schemas', label: 'JSON Schema' },
       { path: '/docs/spec-v1-catalog', label: '基础目录指南' },
       { path: '/docs/spec-v1-a2a', label: 'A2A 扩展' },
+      { path: '/docs/spec-v1-mcp', label: 'MCP 扩展' },
       { path: '/docs/spec-v1-evolution', label: '演进指南' },
     ],
   },

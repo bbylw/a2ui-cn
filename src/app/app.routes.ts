@@ -12,6 +12,11 @@ export const routes: Routes = [
         loadComponent: () => import('./docs/pages/intro').then((m) => m.IntroPage),
       },
       {
+        path: 'when-to-use',
+        title: '何时使用 A2UI',
+        loadComponent: () => import('./docs/pages/when-to-use').then((m) => m.WhenToUsePage),
+      },
+      {
         path: 'quickstart',
         title: '快速开始',
         loadComponent: () => import('./docs/pages/quickstart').then((m) => m.QuickstartPage),
@@ -70,6 +75,18 @@ export const routes: Routes = [
         path: 'agent-sdk',
         title: 'Agent 集成',
         loadComponent: () => import('./docs/pages/agent-sdk').then((m) => m.AgentSdkPage),
+      },
+      {
+        path: 'extending-agent-sdk',
+        title: '扩展 Agent SDK',
+        loadComponent: () =>
+          import('./docs/pages/extending-agent-sdk').then((m) => m.ExtendingAgentSdkPage),
+      },
+      {
+        path: 'decision-models',
+        title: '使用决策模型',
+        loadComponent: () =>
+          import('./docs/pages/decision-models').then((m) => m.DecisionModelsPage),
       },
       {
         path: 'define-catalog',
@@ -132,6 +149,11 @@ export const routes: Routes = [
         loadComponent: () => import('./docs/pages/ecosystem').then((m) => m.EcosystemPage),
       },
       {
+        path: 'extensions',
+        title: 'Agent SDK 扩展',
+        loadComponent: () => import('./docs/pages/extensions').then((m) => m.ExtensionsPage),
+      },
+      {
         path: 'get-help',
         title: '获取帮助',
         loadComponent: () => import('./docs/pages/get-help').then((m) => m.GetHelpPage),
@@ -158,6 +180,11 @@ export const routes: Routes = [
         path: 'spec-v1-a2a',
         title: 'A2A 扩展（v1.0）',
         loadComponent: () => import('./docs/pages/spec-v1-a2a').then((m) => m.SpecV1A2aPage),
+      },
+      {
+        path: 'spec-v1-mcp',
+        title: 'MCP 扩展（v1.0）',
+        loadComponent: () => import('./docs/pages/spec-v1-mcp').then((m) => m.SpecV1McpPage),
       },
       {
         path: 'spec-v1-evolution',

@@ -267,6 +267,41 @@ import { RouterLink } from '@angular/router';
             <td>早期</td>
             <td>React + ShadCN，面向 AIKit 框架。</td>
           </tr>
+          <tr>
+            <td>
+              <a href="https://github.com/josechudev/streamlit-a2ui" target="_blank" rel="noopener"
+                >josechudev/streamlit-a2ui</a
+              >
+            </td>
+            <td>Streamlit（Python / Web）</td>
+            <td>活跃（v1.0）</td>
+            <td>封装官方 <code>@a2ui/react</code> 渲染器的 Streamlit 组件，动作回传至 Python。</td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://github.com/Dhaulagiri/ember-a2ui" target="_blank" rel="noopener"
+                >Dhaulagiri/ember-a2ui</a
+              >
+            </td>
+            <td>Ember（Web）</td>
+            <td>实验（v0.9.x / v1.0）</td>
+            <td>
+              基于 <code>@a2ui/web_core</code> 构建的 Ember 渲染器，自定义目录组件可使用 Glimmer。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://github.com/diegolopezrm/quincena" target="_blank" rel="noopener"
+                >diegolopezrm/quincena</a
+              >
+            </td>
+            <td>Flutter（Android / iOS / Web）</td>
+            <td>活跃（v0.9）</td>
+            <td>
+              个人财务应用，Agent 使用 20 个财务组件与 6 个函数动态生成界面（由
+              <code>genui_gen</code> 生成）。
+            </td>
+          </tr>
         </tbody>
       </table>
 
@@ -367,6 +402,19 @@ import { RouterLink } from '@angular/router';
             <td>
               遵循 A2UI v1.0 的 surface/信封生命周期，但发送 OpenUI Lang 语句而非基础目录
               JSON；与标准智能体不是即插即用。
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <a href="https://github.com/diegolopezrm/genui_gen" target="_blank" rel="noopener"
+                >diegolopezrm/genui_gen</a
+              >
+            </td>
+            <td>Flutter</td>
+            <td>
+              <code>a2ui_flutter</code> 目录代码生成器：注解 Widget 后运行
+              <code>build_runner</code>， 自动从构造函数生成 JSON Schema、builder 与示例，支持 v0.9
+              与 v1.0 目录。
             </td>
           </tr>
         </tbody>
