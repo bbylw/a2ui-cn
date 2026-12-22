@@ -113,14 +113,46 @@ import { CodeBlock } from '../../shared/code-block';
         </li>
       </ul>
 
+      <h2 id="kanban">运行 Kanban 示例</h2>
+      <p>
+        <a href="https://github.com/a2ui-project/labs" target="_blank" rel="noopener">A2UI Labs</a>
+        的
+        <a
+          href="https://github.com/a2ui-project/labs/tree/main/samples/a2ui-kanban"
+          target="_blank"
+          rel="noopener"
+          ><code>samples/a2ui-kanban</code></a
+        >
+        完整演示了拖拽卡片同步兄弟组件计数、快速添加栏零智能体回合调工具等流程。它连接三个本地进程：
+        提供拖拽看板组件（<code>ui://kanban/board</code>）的 MCP 服务器、Python Agent，以及用
+        <code>basicCatalog</code> 与 <code>mcpCatalog</code> 构建的 Lit 聊天应用。
+      </p>
+      <p>
+        需要 Python 3.10+、<a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a
+        >、启用 Corepack 的 Node 22.12+，以及 <code>GEMINI_API_KEY</code>（或设置
+        <code>KANBAN_AGENT=scripted</code> 在无 Key 时体验引导流程）。在 A2UI Labs
+        仓库根目录安装依赖后， 开三个终端分别启动：
+      </p>
+      <app-code lang="bash" label="启动 Kanban 示例的三个服务" [code]="kanbanRun" />
+      <p>
+        打开 <code>http://localhost:5173/</code> 即可体验；若 Agent 或 MCP 服务器返回 403，用
+        <code>localhost</code> 或 <code>127.0.0.1</code> 访问，或把来源加入
+        <code>KANBAN_ALLOWED_ORIGINS</code>。更早的 v0.9 Calculator / Pong
+        示例已从仓库移除，其最后版本见
+        <a
+          href="https://github.com/a2ui-project/a2ui/tree/f7f75d31e24660c5f2db87618772c207532a8818/samples/community/mcp/mcp-apps-calculator"
+          target="_blank"
+          rel="noopener"
+          >历史记录</a
+        >。
+      </p>
+
       <h2 id="styling">样式与排障</h2>
       <p>
         框体初始 500px 高、随组件报告的内容尺寸自动调整；用
         <code>--a2ui-sandboxed-frame-height/border/border-radius/background</code> 自定义。
         空白框/404 先查 /a2ui-sandbox/ 是否同源 serve；被拒绝的调用查控制台警告， 核对
-        allowedTools/allowedFunctions。官方 Kanban 示例
-        （<code>samples/community/mcp/a2ui-kanban</code>）完整演示了拖拽卡片同步兄弟组件计数、
-        快速添加栏零智能体回合调工具等流程，见
+        allowedTools/allowedFunctions。完整步骤见
         <a href="https://a2ui.org/guides/mcp-apps-in-a2ui/" target="_blank" rel="noopener"
           >官方 Embed MCP Apps 指南</a
         >。
@@ -129,6 +161,24 @@ import { CodeBlock } from '../../shared/code-block';
   `,
 })
 export class McpAppsPage {
+  protected readonly kanbanRun = `# 在 A2UI Labs 仓库根目录安装两个 Yarn 项目的依赖
+cd samples/a2ui-kanban
+(cd mcp-server && yarn install)
+(cd client && yarn install)
+
+# 终端 1：构建并启动 Kanban MCP 服务器（http://localhost:8788/mcp）
+cd samples/a2ui-kanban/mcp-server
+yarn build && yarn start
+
+# 终端 2：启动 Python A2A Agent（http://localhost:10007）
+cd samples/a2ui-kanban/agent
+export GEMINI_API_KEY="your-api-key"  # 或 export KANBAN_AGENT=scripted
+uv run python .
+
+# 终端 3：启动 Vite 聊天应用（http://localhost:5173）
+cd samples/a2ui-kanban/client
+yarn dev`;
+
   protected readonly assetsJson = `{
   "glob": "**/*",
   "input": "node_modules/@a2ui/catalog-mcp/sandbox",

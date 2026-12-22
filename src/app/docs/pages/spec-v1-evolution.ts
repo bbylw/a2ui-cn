@@ -174,6 +174,12 @@ import { RouterLink } from '@angular/router';
           允许标准 metadata（<code>$schema</code> / <code>$id</code> / <code>title</code> /
           <code>description</code>）；名字遵循 UAX #31。
         </li>
+        <li>
+          组件实例 ID（<code>ComponentId</code>）同样必须符合 UAX #31：<code>user-card</code>、<code
+            >1st_item</code
+          >
+          被拒绝，<code>user_card</code>、<code>userCard</code> 合法。
+        </li>
         <li><code>$ref</code> 只指向自身组件/函数或 common_types.json，绝不网络拉取。</li>
         <li>
           新增内置 <code>@index</code>（可选 offset），仅模板循环内有效；<code>CheckRule</code>
@@ -227,6 +233,14 @@ import { RouterLink } from '@angular/router';
           <code>primaryColor</code>；名字过 UAX #31。
         </li>
         <li>
+          把不符合 UAX #31 的组件 ID（如 <code>user-card</code>）改为 <code>user_card</code> 或
+          <code>userCard</code>，并更新所有引用它们的属性：<code>Child</code> /
+          <code>ChildList</code> 类型的 <code>child</code>、<code>children</code>、<code
+            >Modal</code
+          >
+          的 <code>trigger</code> 与 <code>content</code>，以及模板的 <code>componentId</code>。
+        </li>
+        <li>
           <code>allowedCallers</code> / <code>returnType</code> 只留在目录函数定义，不进 wire
           FunctionCall。
         </li>
@@ -263,7 +277,7 @@ import { RouterLink } from '@angular/router';
         </li>
         <li>
           强制 surface 唯一；支持 <code>@index</code> offset 与 ValidationResult（静态
-          CheckRule.message 回退）。
+          CheckRule.message 回退）；校验目录实体名与组件实例 ID 符合 UAX #31。
         </li>
         <li>
           移除 <code>Text.variant</code> 的 <code>h1</code>–<code>h5</code> 样式，改为由

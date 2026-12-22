@@ -6,7 +6,7 @@
 > 的中文翻译，介绍 A2UI 项目本身，按上游内容同步、不要按本站语境改写。**本站**的开发与维护说明放在本文件。
 
 - 基于 **Angular 22** 构建，通过 React Island 在页面内挂载 **React 19** 渲染器，用同一份 A2UI v1.0 消息流同时驱动 `@a2ui/angular` 与 `@a2ui/react` 两套渲染器，便于直观对比。样式使用 Tailwind CSS 4。
-- 41 篇中文文档，覆盖协议、Schema、目录、数据绑定、Action、MCP 集成、决策模型与 v1.0 / v0.9.1 规范。
+- 42 篇中文文档，覆盖协议、Schema、目录、数据绑定、Action、MCP 集成、决策模型与 v1.0 / v0.9.1 规范。
 - **Playground**：逐条播放协议消息、单步 / 跳转 / 循环、编辑自定义 JSON、查看 action 回传日志。
 - 内容基于 [a2ui.org](https://a2ui.org/) 官方文档整理，协议本身为 Apache-2.0。
 
@@ -40,7 +40,7 @@ src/app/
   core/           # 示例消息场景、action 日志、代码高亮
   shared/         # React Island 桥接、代码块、滚动揭示、文档锚点与标题策略
   landing/        # 首页各区块（含双渲染器演示）
-  docs/           # 文档布局与 41 个页面组件（全部按路由懒加载）
+  docs/           # 文档布局与 42 个页面组件（全部按路由懒加载）
   react/          # React 侧的 Playground、Surface 预览与 UI 组件
   app.routes.ts   # 路由表
   app.config.ts   # Angular providers 与 A2UI 配置
@@ -54,6 +54,7 @@ src/app/
 
 ## 已知事项
 
+- `pnpm-workspace.yaml` 固定 `virtualStoreType: project`：pnpm 12.30 默认的全局虚拟存储会把 `node_modules` 链接到项目目录之外，Angular 构建解析 `@fontsource-variable/*` 的相对字体 URL 时会失败。
 - `react`、`react-dom`、`scheduler`、`validate-color` 为 CommonJS 依赖，已在 `angular.json` 的 `allowedCommonJsDependencies` 中登记，避免构建警告并明确优化边界。
 - 中文字体 `@fontsource-variable/noto-sans-sc` 按 unicode-range 分成 101 个 woff2 分片，`dist` 体积较大属正常现象；浏览器只下载页面实际用到的分片。
 

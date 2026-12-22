@@ -31,7 +31,6 @@ export const appConfig: ApplicationConfig = {
       const injector = inject(Injector);
       return {
         catalogs: [new BasicCatalog()],
-        useUniversalComponents: true,
         actionHandler: (action) =>
           injector.get(ActionLogService).add(action as Record<string, unknown>, 'angular'),
       };

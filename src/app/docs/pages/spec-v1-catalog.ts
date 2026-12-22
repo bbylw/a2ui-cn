@@ -198,18 +198,51 @@ import { CodeBlock } from '../../shared/code-block';
       </table>
 
       <h2 id="media-validation">媒体 URL 校验（Image / Video / AudioPlayer 强制）</h2>
+      <p>
+        基础目录在 <code>Image.url</code>、<code>Video.url</code>、<code>Video.posterUrl</code> 与
+        <code>AudioPlayer.url</code> 上标注 <code>x-a2ui-url-context: "media"</code>。以下规则概括了
+        <a
+          href="https://github.com/a2ui-project/a2ui/blob/main/specification/proposals/url_security_policy.md"
+          target="_blank"
+          rel="noopener"
+          >URL 安全策略</a
+        >
+        的 <code>media</code> 上下文（规范来源，包含 host 与端口检查以及应用可追加的 host
+        白名单）；这是草案提案下的目标行为，跨 SDK 强制执行仍在推进中。
+      </p>
       <ol>
-        <li>trim 空白与控制字符；空串拒绝。</li>
         <li>
-          只允许 <code>http:</code>、<code>https:</code>、<code>data:</code>
-          与相对路径；其余不渲染（不报错）。
+          <strong>直接拦截，绝不清理。</strong>拒绝空
+          URL，以及任何位置（含首尾）包含空白、控制/格式字符或反斜杠的 URL。校验前不要 trim
+          或剥离这些字符：URL 解析器会丢弃它们，<code>ht tps://host</code> 与
+          <code>/evil.example</code> 否则会到达其他 scheme 或 host。
         </li>
-        <li>HTTP URL 必须 <code>//</code> 加非空 host；拒绝 <code>https:host</code> 这类形式。</li>
         <li>
-          拒绝协议相对路径（<code>//host</code>，把 <code>\\</code> 视作
-          <code>/</code>），检查前先去掉 tab/换行/CR。
+          <strong>scheme 白名单。</strong>只接受 <code>http:</code>、<code>https:</code>、<code
+            >data:</code
+          >
+          与相对路径。<code>data:</code> URL 仅当其媒体类型为 <code>image/*</code>、<code
+            >audio/*</code
+          >
+          或 <code>video/*</code> 时接受；拒绝可携带脚本的
+          <code>image/svg+xml</code> 与其他媒体类型，除非宿主应用通过策略的
+          <code>allowedMediaDataTypes</code> 显式允许。
         </li>
-        <li>廉价校验：只看 scheme 前缀，<code>data:</code> URL 可能极大，不要全量解析。</li>
+        <li>
+          <strong>HTTP 必须 <code>scheme://host</code>。</strong>只接受写成 <code>//</code> 加非空
+          host（<code>https://host/...</code>）且不含 userinfo 的 <code>http:</code> /
+          <code>https:</code> URL；拒绝 <code>https:host</code> 与
+          <code>https://good.example@evil.example</code>。
+        </li>
+        <li>
+          <strong>相对路径留在同 host。</strong
+          >拒绝以两个斜杠开头的相对路径（<code>//host</code>），因为它指向其他 host。
+        </li>
+        <li>
+          <strong>被拦截时显示空状态。</strong>被拦截的 URL
+          解析为无值：不发起请求，渲染空或平台占位而不报错，并在本地报告只携带脱敏 URL 的
+          <code>URL_BLOCKED</code> 警告。
+        </li>
       </ol>
 
       <h2 id="functions">渲染器侧函数</h2>
@@ -248,7 +281,8 @@ import { CodeBlock } from '../../shared/code-block';
           <tr>
             <td><code>length</code></td>
             <td>
-              <code>value</code> + <code>min</code> / <code>max</code> 至少其一：字符串长度在界内。
+              <code>value</code> + <code>min</code> / <code>max</code>
+              至少其一：字符串或数组长度在界内（v1.0 起支持多选 ChoicePicker 的数组绑定）。
             </td>
           </tr>
           <tr>
@@ -285,15 +319,24 @@ import { CodeBlock } from '../../shared/code-block';
           <tr>
             <td><code>pluralize</code></td>
             <td>
-              <code>value</code> + 必填 <code>other</code> 回退，可选 zero/one/two/few/many；按
-              locale 的 CLDR 复数类别。
+              <code>value</code> + 必填 <code>other</code> 回退，可选
+              zero/one/two/few/many。显式提供的 <code>zero</code>（value 为
+              0）、<code>one</code>（value 为 1）、<code>two</code>（value 为 2）优先；否则按 locale
+              的 CLDR 复数类别映射。匹配类别的显式空串 <code>""</code> 必须保留，不回退到
+              <code>other</code>。
             </td>
           </tr>
           <tr>
             <td><code>openUrl</code></td>
             <td>
-              <code>url</code>；void 副作用；requiresUserActivation；解析相对 URL，只允许
-              http/https，新标签用 <code>noopener,noreferrer</code>。
+              <code>url</code>；void 副作用；requiresUserActivation。按 URL 安全策略的
+              <code>navigation</code> 上下文校验：默认拦截相对 URL（除非宿主通过
+              <code>allowRelative</code> 显式允许，<code>//host</code> 永远拒绝）；只接受写成
+              <code>//</code>、非空 host、无 userinfo 的 <code>https:</code> /
+              <code>http:</code>，以及 <code>mailto:</code> /
+              <code>tel:</code>；含空白、控制/格式字符或反斜杠的 URL 直接拒绝而非
+              trim。违规时以只携带脱敏 URL 的 <code>URL_BLOCKED</code> 错误失败并中止
+              action；新标签必须 <code>noopener,noreferrer</code>。
             </td>
           </tr>
           <tr>
@@ -311,10 +354,20 @@ import { CodeBlock } from '../../shared/code-block';
       <ul>
         <li>可移植 ECMAScript 子集，Unicode <code>u</code> 模式，无 flags；search 语义。</li>
         <li>
-          拒绝：反向引用、lookbehind、命名组、<code>\\p&#123;...&#125;</code>、<code>\\cX</code>、八进制转义、内联
+          允许非嵌套 lookahead；拒绝：反向引用、lookbehind、嵌套 lookahead（如
+          <code>(?=a(?=b))</code
+          >）、命名组、<code>\\p&#123;...&#125;</code>、<code>\\cX</code>、旧式八进制转义、内联
           flags → <code>EXPRESSION_ERROR</code>。
         </li>
-        <li>静态安全检查：超过 256 码点的 pattern、灾难性回溯形状直接拒绝。</li>
+        <li>
+          静态安全检查：超过 256 码点的 pattern 直接拒绝；可空且可消费字符的子表达式被重复（如
+          <code>(a?)&#123;1000&#125;</code>）、零宽子表达式被无界或超过 16
+          次重复、内部回溯歧义在迭代中放大超过 4096 次有界选择（如
+          <code>(a&#123;1,2&#125;)+</code>）、累积分支因子超过 4096 的重叠分支交替（如
+          <code>^(?:a|ab|c)&#123;8&#125;$</code>），以及相邻/链式量词在 4096 码点输入上最坏回溯超过
+          4096 次有界选择或工作预算的模式（拒绝未锚定的 <code>.*a.*b</code>，接受锚定的
+          <code>^.*foo.*bar$</code>）。
+        </li>
         <li>超过 4096 码点的 value 不求值，直接返回 <code>&#123;"valid": false&#125;</code>。</li>
       </ul>
 

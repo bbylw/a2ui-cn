@@ -367,6 +367,33 @@ import { RouterLink } from '@angular/router';
               <code>PlaceDetailsCompact</code>；Python 侧支持 ADK 与 A2A。
             </td>
           </tr>
+          <tr>
+            <td>
+              <a href="https://github.com/AgnosticUI/agnosticui" target="_blank" rel="noopener"
+                >AgnosticUI/agnosticui</a
+              >
+              <br />
+              <code>@agnosticui/a2ui-lit</code>、<code>@agnosticui/a2ui-react</code>、<code
+                >@agnosticui/a2ui-vue</code
+              >
+              ·
+              <a href="https://agnosticui.com/docs/a2ui" target="_blank" rel="noopener">文档</a> ·
+              <a href="https://agnosticui.com/a2ui/v1/catalog.json" target="_blank" rel="noopener"
+                >目录</a
+              >
+            </td>
+            <td>Web（Lit、React、Vue 3）</td>
+            <td>v1.0（活跃）</td>
+            <td>
+              25 个组件的 A2UI
+              <code>v1.0</code>
+              目录（<code>AgText</code>、<code>AgCard</code>、<code>AgInput</code>、<code>AgCombobox</code>、<code
+                >AgMessageBubble</code
+              >
+              等）与多框架 Light-DOM 渲染器，提供 22 套运行时 CSS 皮肤、双向
+              <code>@path</code> 绑定与原生 FACE 表单校验。
+            </td>
+          </tr>
         </tbody>
       </table>
 

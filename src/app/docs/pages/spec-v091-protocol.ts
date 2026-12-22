@@ -65,9 +65,11 @@ import { CodeBlock } from '../../shared/code-block';
         数据绑定是 <code>&#123;"path": "..."&#125;</code> 对象（不是 v1.0 的
         <code>@path</code>，也不是内联 <code>$&#123;...&#125;</code> 字符串）； 函数调用是
         <code>&#123;"call": "...", "args": &#123;...&#125;&#125;</code>；校验规则放在裸
-        <code>checks</code> 数组（<code>call</code> + <code>args</code> + <code>message</code>）。
-        唯一的字符串插值机制是 <code>formatString</code> 函数：<code>$&#123;...&#125;</code> 内放
-        JSON Pointer 路径或 <code>()</code> 函数调用，字面 <code>$&#123;</code> 用
+        <code>checks</code> 数组，每条 CheckRule 用
+        <code>condition</code> 包裹函数调用或路径，再加可选 <code>message</code>（<code
+          >&#123;"condition": &#123;"call": ..., "args": ...&#125;, "message": ...&#125;</code
+        >）。 唯一的字符串插值机制是 <code>formatString</code> 函数：<code>$&#123;...&#125;</code>
+        内放 JSON Pointer 路径或 <code>()</code> 函数调用，字面 <code>$&#123;</code> 用
         <code>\\$&#123;</code> 转义。
       </p>
       <app-code lang="json" label="v0.9.1 组件与校验示例" [code]="componentJson" />
@@ -109,7 +111,9 @@ import { CodeBlock } from '../../shared/code-block';
         </li>
         <li>
           能力与元数据走传输元数据而非一等消息：<code>supportedCatalogIds</code>（必填）、<code>inlineCatalogs</code>、
-          <code>a2uiClientDataModel</code>(<code>surfaces</code> map)。
+          <code>a2uiClientDataModel</code>(<code>surfaces</code> map)。v0.9.1 的
+          <code>a2uiClientCapabilities</code> 以 <code>"v0.9.1"</code> 为键，可同时带可选的
+          <code>"v0.9"</code> 条目兼容只读 <code>"v0.9"</code> 的旧 Agent。
         </li>
         <li>
           <code>error</code>：<code>code</code>（如
@@ -182,8 +186,8 @@ export class SpecV091ProtocolPage {
   "label": "邮箱",
   "value": {"path": "/contact/email"},
   "checks": [
-    {"call": "required", "args": {"value": {"path": "/contact/email"}}, "message": "必填"},
-    {"call": "email", "args": {"value": {"path": "/contact/email"}}, "message": "邮箱格式不正确"}
+    {"condition": {"call": "required", "args": {"value": {"path": "/contact/email"}}}, "message": "必填"},
+    {"condition": {"call": "email", "args": {"value": {"path": "/contact/email"}}}, "message": "邮箱格式不正确"}
   ]
 }`;
 }

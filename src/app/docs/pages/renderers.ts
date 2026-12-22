@@ -65,9 +65,9 @@ import { CodeBlock } from '../../shared/code-block';
       <app-code lang="bash" label="安装" [code]="ngInstall" />
       <p>
         在应用配置里提供目录、动作处理器与 Markdown
-        渲染器，并注入基础目录样式（幂等，重复调用安全）。 基础目录的组件以通用 Web 组件（Lit
-        自定义元素）实现，<code>provideA2UI</code> 默认开启 <code>useUniversalComponents</code>；用
-        <code>createComponentImplementation</code> 注册的自定义组件 则可以是原生 Angular 组件类：
+        渲染器，并注入基础目录样式（幂等，重复调用安全）。 基础目录的组件全部以通用 Web 组件（Lit
+        自定义元素）实现，不再需要 <code>useUniversalComponents</code> 开关；用
+        <code>createComponentImplementation</code> 注册的自定义组件 仍可以是原生 Angular 组件类：
       </p>
       <app-code lang="ts" label="app.config.ts" [code]="ngConfig" />
       <p>
@@ -179,7 +179,6 @@ export const appConfig: ApplicationConfig = {
       const injector = inject(Injector);
       return {
         catalogs: [new BasicCatalog()],
-        useUniversalComponents: true,
         actionHandler: action => injector.get(AgentTransport).send(action),
       };
     }),

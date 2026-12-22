@@ -31,7 +31,9 @@ import { CodeBlock } from '../../shared/code-block';
       <app-code lang="text" label="模型的 Express 输出" [code]="modelOut" />
       <p>
         展开后，静态参数被烤进组件，而 <code>$/flight/status</code> 绑定保持活的： 渲染器收到
-        Card/Column/Text 基础组件，数据模型变化时状态行照常刷新。
+        Card/Column/Text 基础组件，数据模型变化时状态行照常刷新。生成的组件会省略未设置的 schema
+        默认值（例如 Text 的 <code>variant: "body"</code>、Column 的 <code>justify: "start"</code> /
+        <code>align: "stretch"</code>），输出更紧凑。
       </p>
 
       <h2 id="wire">接入处理器</h2>
@@ -117,7 +119,14 @@ import { CodeBlock } from '../../shared/code-block';
       <p>
         完整 API 与参数映射见
         <a href="https://a2ui.org/guides/macros/" target="_blank" rel="noopener">官方 Macros 指南</a
-        >； 宏与推理格式的关系见<a routerLink="/docs/inference">推理格式</a>。
+        >； 宏与推理格式的关系见<a routerLink="/docs/inference">推理格式</a>。社区宏示例（FastAPI
+        Agent + React 客户端）已从仓库移除，可在
+        <a
+          href="https://github.com/a2ui-project/a2ui/tree/f7f75d31e24660c5f2db87618772c207532a8818/samples/community/macros"
+          target="_blank"
+          rel="noopener"
+          >历史版本</a
+        >中查看其最后版本。
       </p>
     </div>
   `,

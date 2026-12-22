@@ -102,19 +102,51 @@ import { RouterLink } from '@angular/router';
       </table>
 
       <h2 id="media-validation">媒体 URL 校验（Image / Video / AudioPlayer 强制）</h2>
+      <p>
+        基础目录在 <code>Image.url</code>、<code>Video.url</code>、<code>AudioPlayer.url</code>
+        与主题的 <code>iconUrl</code> 上标注
+        <code>x-a2ui-url-context: "media"</code>。以下规则概括了
+        <a
+          href="https://github.com/a2ui-project/a2ui/blob/main/specification/proposals/url_security_policy.md"
+          target="_blank"
+          rel="noopener"
+          >URL 安全策略</a
+        >
+        的 <code>media</code> 上下文（规范来源，包含 host 与端口检查以及应用可追加的 host
+        白名单）；这是草案提案下的目标行为，跨 SDK 强制执行仍在推进中。
+      </p>
       <ol>
-        <li>trim 空白与控制字符；空串拒绝。</li>
         <li>
-          只允许 <code>http:</code>、<code>https:</code>、<code>data:</code>
-          与相对路径；其余静默拒绝（不报错，渲染空或占位）。
-        </li>
-        <li>HTTP URL 必须 <code>//</code> 加非空 host；拒绝 <code>https:host</code> 这类形式。</li>
-        <li>
-          拒绝协议相对路径（<code>//host</code>，把 <code>\\</code> 视作
-          <code>/</code>），检查前先去掉 tab/换行/CR（与浏览器行为一致）。
+          <strong>直接拦截，绝不清理。</strong>拒绝空
+          URL，以及任何位置（含首尾）包含空白、控制/格式字符或反斜杠的 URL。校验前不要 trim
+          或剥离这些字符：URL 解析器会丢弃它们，<code>ht tps://host</code> 与
+          <code>/evil.example</code> 否则会到达其他 scheme 或 host。
         </li>
         <li>
-          廉价校验：只看 scheme 前缀与开头字符，<code>data:</code> URL 可能极大，不要全量复制解析。
+          <strong>scheme 白名单。</strong>只接受 <code>http:</code>、<code>https:</code>、<code
+            >data:</code
+          >
+          与相对路径。<code>data:</code> URL 仅当其媒体类型为 <code>image/*</code>、<code
+            >audio/*</code
+          >
+          或 <code>video/*</code> 时接受；拒绝可携带脚本的
+          <code>image/svg+xml</code> 与其他媒体类型，除非宿主应用通过策略的
+          <code>allowedMediaDataTypes</code> 显式允许。
+        </li>
+        <li>
+          <strong>HTTP 必须 <code>scheme://host</code>。</strong>只接受写成 <code>//</code> 加非空
+          host（<code>https://host/...</code>）且不含 userinfo 的 <code>http:</code> /
+          <code>https:</code> URL；拒绝 <code>https:host</code> 与
+          <code>https://good.example@evil.example</code>。
+        </li>
+        <li>
+          <strong>相对路径留在同 host。</strong
+          >拒绝以两个斜杠开头的相对路径（<code>//host</code>），因为它指向其他 host。
+        </li>
+        <li>
+          <strong>被拦截时显示空状态。</strong>被拦截的 URL
+          解析为无值：不发起请求，渲染空或平台占位而不报错，并在本地报告只携带脱敏 URL 的
+          <code>URL_BLOCKED</code> 警告。
         </li>
       </ol>
 
@@ -143,9 +175,8 @@ import { RouterLink } from '@angular/router';
           <tr>
             <td><code>List</code></td>
             <td>
-              <code>children</code>、<code>direction</code>（vertical 默认 / horizontal）、<code
-                >align</code
-              >
+              <code>children</code>、<code>direction</code>（vertical 默认 /
+              horizontal）、<code>align</code>、<code>listStyle</code>（ordered / unordered / none）
             </td>
             <td>横向模式约束子项最大宽度；尽量隐藏横向滚动条。</td>
           </tr>
@@ -331,16 +362,24 @@ import { RouterLink } from '@angular/router';
           <tr>
             <td><code>pluralize</code></td>
             <td>
-              <code>value</code> + 必填 <code>other</code> 回退，可选 zero/one/two/few/many；按 CLDR
-              复数类别。
+              <code>value</code> + 必填 <code>other</code> 回退，可选
+              zero/one/two/few/many。显式提供的 <code>zero</code>（value 为
+              0）、<code>one</code>（value 为 1）、<code>two</code>（value 为 2）优先；否则按 CLDR
+              复数类别映射。匹配类别的显式空串 <code>""</code> 必须保留，不回退到
+              <code>other</code>。
             </td>
           </tr>
           <tr>
             <td><code>openUrl</code></td>
             <td>
-              <code>url</code>（URI）；void 副作用。强制安全：先按环境解析相对 URL，解析后只允许
-              http/https，否则抛错（如 A2uiExpressionError）中止；新标签必须
-              <code>noopener,noreferrer</code>。
+              <code>url</code>（URI）；void 副作用。按 URL 安全策略的
+              <code>navigation</code> 上下文校验：默认拦截相对 URL（除非宿主通过
+              <code>allowRelative</code> 显式允许，<code>//host</code> 永远拒绝）；只接受写成
+              <code>//</code>、非空 host、无 userinfo 的 <code>https:</code> /
+              <code>http:</code>，以及 <code>mailto:</code> /
+              <code>tel:</code>；含空白、控制/格式字符或反斜杠的 URL 直接拒绝而非
+              trim。违规时以只携带脱敏 URL 的 <code>URL_BLOCKED</code> 错误失败并中止
+              action；新标签必须 <code>noopener,noreferrer</code>。
             </td>
           </tr>
           <tr>

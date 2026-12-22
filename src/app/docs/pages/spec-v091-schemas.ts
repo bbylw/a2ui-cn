@@ -100,7 +100,7 @@ import { CodeBlock } from '../../shared/code-block';
             <td><code>server_capabilities.json</code></td>
             <td>
               服务器广告的能力，可嵌入 A2A Agent Card 的扩展 <code>params</code>。必填以
-              <code>"v0.9"</code> 为键的对象，内含可选 supportedCatalogIds 与
+              <code>"v0.9.1"</code> 为键的对象，内含可选 supportedCatalogIds 与
               acceptsInlineCatalogs（默认 false）。
             </td>
           </tr>
@@ -108,8 +108,9 @@ import { CodeBlock } from '../../shared/code-block';
             <td><code>client_capabilities.json</code></td>
             <td>
               客户端渲染能力，经 A2A 元数据 <code>a2uiClientCapabilities</code> 发送。必填
-              <code>"v0.9"</code> 键，其中 supportedCatalogIds 必填、inlineCatalogs
-              可选（仅当服务器接受时提供）。内嵌
+              <code>"v0.9.1"</code> 键，其中 supportedCatalogIds 必填、inlineCatalogs
+              可选（仅当服务器接受时提供）；可同时带可选的 <code>"v0.9"</code> 条目，供只读
+              <code>"v0.9"</code> 的旧 Agent 使用。内嵌
               <code>$defs</code>：FunctionDefinition（name、parameters（JSON Schema）、returnType
               必填）与 Catalog（catalogId 必填，可选 components / functions / theme）。
             </td>

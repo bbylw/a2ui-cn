@@ -27,6 +27,14 @@ export const routes: Routes = [
         loadComponent: () => import('./docs/pages/walkthrough').then((m) => m.WalkthroughPage),
       },
       {
+        path: 'decision-models-quickstart',
+        title: '决策模型快速开始',
+        loadComponent: () =>
+          import('./docs/pages/decision-models-quickstart').then(
+            (m) => m.DecisionModelsQuickstartPage,
+          ),
+      },
+      {
         path: 'concepts',
         title: '核心概念',
         loadComponent: () => import('./docs/pages/concepts').then((m) => m.ConceptsPage),

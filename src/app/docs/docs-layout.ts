@@ -30,6 +30,7 @@ const NAV: DocGroup[] = [
       { path: '/docs/when-to-use', label: '何时使用 A2UI' },
       { path: '/docs/quickstart', label: '快速开始' },
       { path: '/docs/walkthrough', label: '分步详解' },
+      { path: '/docs/decision-models-quickstart', label: '决策模型快速开始' },
     ],
   },
   {

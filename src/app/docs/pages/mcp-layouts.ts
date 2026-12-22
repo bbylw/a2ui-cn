@@ -55,6 +55,62 @@ import { CodeBlock } from '../../shared/code-block';
       <app-code lang="json" label="Button 的 functionCall 调工具" [code]="buttonJson" />
       <p>surface 已活跃时跳过 createSurface，模板只在缓存未命中时拉取。</p>
 
+      <h2 id="sample">运行文件系统示例</h2>
+      <p>
+        <a href="https://github.com/a2ui-project/labs" target="_blank" rel="noopener">A2UI Labs</a>
+        的
+        <a
+          href="https://github.com/a2ui-project/labs/tree/main/samples/a2ui-over-mcp-filesystem"
+          target="_blank"
+          rel="noopener"
+          ><code>samples/a2ui-over-mcp-filesystem</code></a
+        >
+        渲染一个 A2UI <code>v1.0</code> surface，按钮通过 <code>callMcpTool</code> 调用参考
+        <a
+          href="https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+          target="_blank"
+          rel="noopener"
+          >filesystem MCP 服务器</a
+        >
+        的工具，展示本指南的客户端一侧：使用 <code>basicCatalog</code> 与 <code>mcpCatalog</code> 的
+        Web 渲染器调用 MCP 工具并把结果写进数据模型。文件系统服务器是标准 MCP 服务器，不发布
+        <code>a2ui://</code> 模板；本页上面的步骤则构建一个会发布的服务器。已从 A2UI 仓库移除的
+        recipe 示例用 Python 与 A2UI <code>v0.9</code> 实现了该服务器，可在
+        <a
+          href="https://github.com/a2ui-project/a2ui/tree/f7f75d31e24660c5f2db87618772c207532a8818/samples/community/mcp/a2ui-over-mcp-recipe/"
+          target="_blank"
+          rel="noopener"
+          >历史版本</a
+        >中查看。
+      </p>
+      <p>
+        需要启用 Corepack 的 Node 22.12+（示例安装已发布的 <code>@a2ui/*</code>
+        包，无需先构建 A2UI 仓库）。在 A2UI Labs 仓库根目录：
+      </p>
+      <app-code lang="bash" label="启动文件系统示例" [code]="sampleRun" />
+      <p>
+        <code>yarn dev</code> 启动两个进程：<code>mcp-proxy</code> 在示例的
+        <code>sample-files</code> 目录上运行文件系统 MCP 服务器，并通过 Streamable HTTP 中继到
+        <code>127.0.0.1:8787</code>；Vite 在 <code>http://localhost:5174</code> 提供页面并把
+        <code>/mcp</code> 代理到中继，使页面与 MCP 服务器同源。打开页面后：点击文件夹行调用
+        <code>list_directory_with_sizes</code>，由
+        <code>split</code>、<code>regexCapture</code>、<code>transformData</code> 与
+        <code>updateDataModel</code> 把服务器的纯文本结果变成数据模型里的行；点击文件行调用
+        <code>read_text_file</code> 并通过 <code>targetDataPath</code> 写入
+        <code>/currentFile</code>；在 <strong>Search in directory (glob)</strong> 输入
+        <code>**/*.md</code> 并点击 <strong>Search in directory</strong> 调用
+        <code>search_files</code>。
+      </p>
+      <blockquote>
+        <p>
+          <strong>注意：</strong>示例运行时页面可以调用所有文件系统工具，包括
+          <code>write_file</code>、<code>edit_file</code> 与
+          <code>move_file</code>。文件系统服务器唯一的边界是它提供的目录 （默认
+          <code>sample-files</code>，可用 <code>A2UI_FS_ROOT</code>
+          改为其他目录）。用完请停止示例。
+        </p>
+      </blockquote>
+
       <h2 id="production">生产实践</h2>
       <ul>
         <li>
@@ -95,6 +151,10 @@ import { CodeBlock } from '../../shared/code-block';
   `,
 })
 export class McpLayoutsPage {
+  protected readonly sampleRun = `cd samples/a2ui-over-mcp-filesystem
+yarn install
+yarn dev`;
+
   protected readonly templateJson = `[
   {
     "version": "1.0",

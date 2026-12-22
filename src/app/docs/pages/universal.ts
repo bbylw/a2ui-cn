@@ -47,6 +47,9 @@ import { CodeBlock } from '../../shared/code-block';
         <code>&lt;A2uiSurface surface=&#123;surface&#125; /&gt;</code>；Lit 直接
         <code>new Catalog(...)</code> + <code>&lt;a2ui-surface&gt;</code>。 智能体侧随后就能发
         <code>&#123;"id": "root", "component": "StatCard", "label": ..., "value": ...&#125;</code>。
+        面向 v0.9.1 时把导入路径换成 <code>@a2ui/web_core/v0_9</code> 等，并直接调用
+        <code>provideA2Ui(...)</code>；<code>@a2ui/angular</code> 0.19 起已移除
+        <code>useUniversalComponents</code> 开关，基础目录组件默认就是通用 Web 组件。
       </p>
 
       <h2 id="props">解析后的属性类型</h2>

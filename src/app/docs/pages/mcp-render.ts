@@ -66,7 +66,13 @@ import { CodeBlock } from '../../shared/code-block';
         <li><strong>Vite（Lit/React）。</strong>vite-plugin-singlefile 一键内联。</li>
         <li>
           <strong>Angular。</strong>ng build 后用 esbuild 把 main.js 打包成单 ESM 文件， 内联
-          script/style 进 index.html，剥掉 modulepreload 链接 （参考官方示例的 inline.js）。
+          script/style 进 index.html，剥掉 modulepreload 链接 （参考
+          <a
+            href="https://github.com/a2ui-project/a2ui/blob/f7f75d31e24660c5f2db87618772c207532a8818/samples/community/mcp/a2ui-in-mcpapps/server/apps/inline.js"
+            target="_blank"
+            rel="noopener"
+            >参考示例的 inline.js</a
+          >）。
         </li>
       </ul>
       <app-code lang="ts" label="vite.config.ts" [code]="viteTs" />
@@ -85,9 +91,18 @@ import { CodeBlock } from '../../shared/code-block';
         <li>返回工具结果前用 validatePayload 在服务端校验——坏消息会在沙箱里才失败，排查更贵。</li>
       </ul>
       <p>
-        官方示例
-        <code>samples/community/mcp/a2ui-in-mcpapps</code> 含生成式编辑器与计数器两个微应用，
-        完整步骤见
+        <code>a2ui-in-mcpapps</code> 示例已从 A2UI 仓库移除，可在
+        <a
+          href="https://github.com/a2ui-project/a2ui/tree/f7f75d31e24660c5f2db87618772c207532a8818/samples/community/mcp/a2ui-in-mcpapps/"
+          target="_blank"
+          rel="noopener"
+          >历史版本</a
+        >中查看其最后版本。它包含 Python MCP 服务器、两个单文件 Angular 微应用（生成式文档编辑器
+        <code>ui://editor/app</code> 与计数器 <code>ui://basic/app</code>）以及运行双层 iframe
+        沙箱的 Angular MCP Apps 宿主。该示例发出的是 A2UI <code>v0.8</code> 消息（由
+        <code>@a2ui/angular</code> <code>0.10.x</code> 渲染），本页的实现步骤则把它更新为
+        <code>v1.0</code> / <code>v0.9.1</code> 载荷与
+        <code>@a2ui/lit</code>、<code>@a2ui/web_core</code>。完整步骤见
         <a href="https://a2ui.org/guides/a2ui-in-mcp-apps/" target="_blank" rel="noopener"
           >官方 Render A2UI Inside an MCP App 指南</a
         >。

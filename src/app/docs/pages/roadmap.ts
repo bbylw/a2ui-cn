@@ -63,7 +63,7 @@ import { RouterLink } from '@angular/router';
         </li>
         <li>
           实验性：Python 包 <code>a2ui-agent-experimental</code> 将 LLM
-          构建界面时的布局决策委托给决策模型 （如 Google 的 <code>gemini-decision-1</code> 或
+          构建界面时的布局决策委托给决策模型 （如 Google 的 <code>gemini-decision-2</code> 或
           TypeSafe 的
           <a href="https://docs.typesafe.ai/" target="_blank" rel="noopener">Jev</a>），通过
           <code>DecisionFormat</code> 推理格式逐项或整体执行。详见
