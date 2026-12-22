@@ -13,37 +13,51 @@ import { RouterLink } from '@angular/router';
   selector: 'app-docs-page-header',
   imports: [RouterLink],
   template: `
-    <header class="mb-8 border-b border-line-warm pb-7">
-      <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <nav
-          class="flex items-center gap-2 font-mono text-xs font-medium tracking-wider text-ink-mute"
-          aria-label="面包屑"
+    <header
+      class="relative mb-9 overflow-hidden rounded-2xl border border-line-warm/80 bg-canvas/60 px-5 py-6 sm:px-7 sm:py-7"
+    >
+      <div
+        class="paper-grid pointer-events-none absolute inset-0 opacity-70"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute -top-16 -right-10 size-48 rounded-full bg-ember/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
+      <div class="relative">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <nav
+            class="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-ink-mute"
+            aria-label="面包屑"
+          >
+            <a routerLink="/docs" class="transition-colors duration-300 hover:text-ember-deep"
+              >文档</a
+            >
+            <span class="text-line-cool" aria-hidden="true">/</span>
+            <span
+              class="rounded-full border border-ember/20 bg-ember-tint px-2.5 py-0.5 font-semibold text-ember-deep"
+              >{{ eyebrow() }}</span
+            >
+          </nav>
+          @if (stats(); as s) {
+            <p
+              class="inline-flex items-center gap-2 rounded-full border border-line-warm bg-white/80 px-3 py-1 font-mono text-[11px] tabular-nums text-ink-mute"
+            >
+              <span>{{ s.sections }} 节</span>
+              <span class="h-3 w-px bg-line-cool" aria-hidden="true"></span>
+              <span>约 {{ s.minutes }} 分钟</span>
+            </p>
+          }
+        </div>
+        <h1
+          class="mt-4 text-balance font-display text-[2rem] leading-[1.15] font-bold tracking-tight text-ink sm:text-[2.5rem]"
         >
-          <a routerLink="/docs" class="transition-colors duration-300 hover:text-blue-deep">文档</a>
-          <span class="text-line-cool" aria-hidden="true">/</span>
-          <span
-            class="rounded-md border border-blue/20 bg-blue-tint px-2 py-0.5 font-semibold text-blue-deep"
-            >{{ eyebrow() }}</span
-          >
-        </nav>
-        @if (stats(); as s) {
-          <p
-            class="inline-flex items-center gap-2 rounded-md border border-line-warm bg-paper/75 px-2.5 py-1 font-mono text-xs tabular-nums text-ink-mute"
-          >
-            <span>{{ s.sections }} 节</span>
-            <span class="h-3 w-px bg-line-cool" aria-hidden="true"></span>
-            <span>约 {{ s.minutes }} 分钟</span>
-          </p>
-        }
+          {{ heading() }}
+        </h1>
+        <p class="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-ink-soft">
+          <ng-content />
+        </p>
       </div>
-      <h1
-        class="mt-3.5 text-balance font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
-      >
-        {{ heading() }}
-      </h1>
-      <p class="mt-3.5 max-w-2xl text-pretty text-base leading-relaxed text-ink-soft">
-        <ng-content />
-      </p>
     </header>
   `,
 })

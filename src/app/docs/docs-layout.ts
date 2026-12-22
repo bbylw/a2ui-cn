@@ -11,445 +11,454 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { DocEnhanceDirective } from '../shared/doc-enhance.directive';
-
-interface DocLink {
-  path: string;
-  label: string;
-}
-
-interface DocGroup {
-  title: string;
-  links: DocLink[];
-}
-
-const NAV: DocGroup[] = [
-  {
-    title: '入门',
-    links: [
-      { path: '/docs', label: '简介' },
-      { path: '/docs/when-to-use', label: '何时使用 A2UI' },
-      { path: '/docs/quickstart', label: '快速开始' },
-      { path: '/docs/walkthrough', label: '分步详解' },
-      { path: '/docs/decision-models-quickstart', label: '决策模型快速开始' },
-    ],
-  },
-  {
-    title: '概念',
-    links: [
-      { path: '/docs/concepts', label: '核心概念' },
-      { path: '/docs/messages', label: '消息参考' },
-      { path: '/docs/catalogs', label: '目录' },
-      { path: '/docs/data-binding', label: '数据模型与绑定' },
-      { path: '/docs/actions', label: '动作、事件与函数' },
-      { path: '/docs/inference', label: '推理格式' },
-      { path: '/docs/sdks', label: 'SDK 一览' },
-      { path: '/docs/glossary', label: '术语表' },
-      { path: '/docs/security', label: '安全模型' },
-    ],
-  },
-  {
-    title: '指南',
-    links: [
-      { path: '/docs/renderers', label: '客户端集成' },
-      { path: '/docs/agent-sdk', label: 'Agent 集成' },
-      { path: '/docs/extending-agent-sdk', label: '扩展 Agent SDK' },
-      { path: '/docs/decision-models', label: '使用决策模型' },
-      { path: '/docs/define-catalog', label: '定义目录' },
-      { path: '/docs/macros', label: '使用宏' },
-      { path: '/docs/mcp', label: 'MCP 总览' },
-      { path: '/docs/mcp-tools', label: '调用 MCP 工具' },
-      { path: '/docs/mcp-layouts', label: '提供 A2UI 布局' },
-      { path: '/docs/mcp-apps', label: '嵌入 MCP Apps' },
-      { path: '/docs/mcp-render', label: '在 MCP App 中渲染' },
-      { path: '/docs/universal', label: '通用 Web 组件' },
-    ],
-  },
-  {
-    title: '生态',
-    links: [
-      { path: '/docs/built-with', label: 'Built with A2UI' },
-      { path: '/docs/roadmap', label: '路线图' },
-      { path: '/docs/ecosystem', label: '社区项目' },
-      { path: '/docs/extensions', label: 'Agent SDK 扩展' },
-      { path: '/docs/get-help', label: '获取帮助' },
-    ],
-  },
-  {
-    title: '规范 v1.0',
-    links: [
-      { path: '/docs/spec-v1-protocol', label: '协议规范' },
-      { path: '/docs/spec-v1-schemas', label: 'JSON Schema' },
-      { path: '/docs/spec-v1-catalog', label: '基础目录指南' },
-      { path: '/docs/spec-v1-a2a', label: 'A2A 扩展' },
-      { path: '/docs/spec-v1-mcp', label: 'MCP 扩展' },
-      { path: '/docs/spec-v1-evolution', label: '演进指南' },
-    ],
-  },
-  {
-    title: '规范 v0.9.1',
-    links: [
-      { path: '/docs/spec-v091-protocol', label: '协议规范' },
-      { path: '/docs/spec-v091-schemas', label: 'JSON Schema' },
-      { path: '/docs/spec-v091-catalog', label: '基础目录指南' },
-      { path: '/docs/spec-v091-a2a', label: 'A2A 扩展' },
-      { path: '/docs/spec-v091-evolution', label: '演进指南' },
-    ],
-  },
-];
-
-const FLAT: DocLink[] = NAV.flatMap((group) => group.links);
+import { FLAT, NAV } from './docs-nav';
 
 @Component({
   selector: 'app-docs-layout',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, DocEnhanceDirective],
   template: `
-    <div class="mx-auto max-w-336 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-      <!-- 窄屏:分组目录抽屉,替代 36 个横向 chip -->
-      <nav class="mb-6 lg:hidden" aria-label="文档导航">
-        <button
-          type="button"
-          (click)="menuOpen.set(!menuOpen())"
-          [attr.aria-expanded]="menuOpen()"
-          aria-controls="doc-menu"
-          class="flex w-full items-center gap-3 rounded-xl border border-line-cool bg-card px-3.5 py-2.5 text-left shadow-lift transition-colors hover:border-blue/40"
-        >
-          <span class="h-6 w-0.5 shrink-0 rounded-full bg-blue" aria-hidden="true"></span>
-          <span class="min-w-0 flex-1">
-            <span class="block font-mono text-[10px] tracking-[0.14em] text-ink-mute"
-              >文档目录 · {{ current().group }}</span
+    <div class="relative min-h-screen bg-canvas">
+      <div
+        class="paper-grid pointer-events-none absolute inset-x-0 top-0 h-[28rem]"
+        aria-hidden="true"
+      ></div>
+      <div class="relative mx-auto max-w-[86rem] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <!-- 窄屏:分组目录抽屉 -->
+        <nav class="mb-6 lg:hidden" aria-label="文档导航">
+          <button
+            type="button"
+            (click)="menuOpen.set(!menuOpen())"
+            [attr.aria-expanded]="menuOpen()"
+            aria-controls="doc-menu"
+            class="flex w-full items-center gap-3 rounded-2xl border border-line-warm bg-white px-4 py-3 text-left shadow-card transition-colors duration-300 hover:border-ember/35"
+          >
+            <span
+              class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-ember-tint text-ember-deep"
+              aria-hidden="true"
             >
-            <span class="mt-0.5 block truncate font-display text-[14px] font-bold text-ink">{{
-              current().label
-            }}</span>
-          </span>
-          <span class="shrink-0 font-mono text-[10px] text-ink-mute">{{ flat.length }} 篇</span>
-          <svg
-            viewBox="0 0 24 24"
-            class="h-4 w-4 shrink-0 text-ink-mute transition-transform duration-200"
-            [class.rotate-180]="menuOpen()"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m6 9 6 6 6-6" />
-          </svg>
-        </button>
-
-        @if (menuOpen()) {
-          <div
-            id="doc-menu"
-            class="doc-menu quiet-scroll mt-2 max-h-[68dvh] overflow-y-auto rounded-xl border border-line-cool bg-card p-3.5 shadow-lift"
-          >
-            <div class="relative mb-3">
               <svg
-                viewBox="0 0 20 20"
-                class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
+                viewBox="0 0 24 24"
+                class="size-4"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="2"
+                stroke-width="1.8"
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                aria-hidden="true"
               >
-                <circle cx="9" cy="9" r="6" />
-                <path d="m13.5 13.5 3.5 3.5" />
+                <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z" />
+                <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
               </svg>
-              <input
-                type="search"
-                [value]="searchQuery()"
-                (input)="onSearch($event)"
-                placeholder="筛选文档标题…"
-                aria-label="筛选文档标题"
-                class="w-full rounded-lg border border-line-warm bg-paper/70 py-1.5 pr-8 pl-8 text-xs text-ink placeholder:text-ink-faint focus:border-blue focus:bg-white focus:outline-none"
-              />
-              @if (searchQuery()) {
-                <button
-                  type="button"
-                  (click)="clearSearch()"
-                  aria-label="清空筛选"
-                  class="absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 font-mono text-xs text-ink-mute hover:text-ink"
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block font-mono text-[10px] tracking-[0.14em] text-ink-mute"
+                >文档目录 · {{ current().group }}</span
+              >
+              <span class="mt-0.5 block truncate font-display text-sm font-bold text-ink">{{
+                current().label
+              }}</span>
+            </span>
+            <span class="shrink-0 font-mono text-[10px] text-ink-mute">{{ flat.length }} 篇</span>
+            <svg
+              viewBox="0 0 24 24"
+              class="h-4 w-4 shrink-0 text-ink-mute transition-transform duration-200"
+              [class.rotate-180]="menuOpen()"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+
+          @if (menuOpen()) {
+            <div
+              id="doc-menu"
+              class="doc-menu quiet-scroll mt-2 max-h-[68dvh] overflow-y-auto rounded-2xl border border-line-warm bg-white p-3.5 shadow-lift"
+            >
+              <div class="relative mb-3">
+                <svg
+                  viewBox="0 0 20 20"
+                  class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
                 >
-                  ×
-                </button>
+                  <circle cx="9" cy="9" r="6" />
+                  <path d="m13.5 13.5 3.5 3.5" />
+                </svg>
+                <input
+                  type="search"
+                  [value]="searchQuery()"
+                  (input)="onSearch($event)"
+                  placeholder="筛选文档标题…"
+                  aria-label="筛选文档标题"
+                  class="w-full rounded-xl border border-line-warm bg-canvas/70 py-2 pr-8 pl-8 text-xs text-ink placeholder:text-ink-faint focus:border-ember/50 focus:bg-white focus:outline-none"
+                />
+                @if (searchQuery()) {
+                  <button
+                    type="button"
+                    (click)="clearSearch()"
+                    aria-label="清空筛选"
+                    class="absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 font-mono text-xs text-ink-mute hover:text-ink"
+                  >
+                    ×
+                  </button>
+                }
+              </div>
+              @if (toc().length > 1) {
+                <div class="mb-3 overflow-hidden rounded-xl border border-line-warm bg-canvas/60">
+                  <button
+                    type="button"
+                    (click)="mobileTocOpen.set(!mobileTocOpen())"
+                    [attr.aria-expanded]="mobileTocOpen()"
+                    aria-controls="mobile-toc-list"
+                    class="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2.5 font-mono text-[11px] font-semibold tracking-wider text-ink-mute"
+                  >
+                    <span>本页目录</span>
+                    <span class="flex items-center gap-2">
+                      <span class="tabular-nums text-ink-faint">{{ toc().length }}</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        class="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                        [class.rotate-180]="mobileTocOpen()"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  @if (mobileTocOpen()) {
+                    <ul id="mobile-toc-list" class="border-t border-line-warm px-1.5 pt-1 pb-1.5">
+                      @for (item of toc(); track item.id) {
+                        <li>
+                          <a
+                            [href]="tocHref(item.id)"
+                            (click)="jumpFromMenu($event, item.id)"
+                            class="doc-menu-link"
+                            [class.pl-5]="item.level === 3"
+                            [class.text-xs]="item.level === 3"
+                            [class.is-active]="activeId() === item.id"
+                            >{{ item.text }}</a
+                          >
+                        </li>
+                      }
+                    </ul>
+                  }
+                </div>
               }
+              @for (group of filteredNav(); track group.title) {
+                <div class="mb-3.5 last:mb-0">
+                  <p
+                    class="mb-1 flex items-baseline gap-2 px-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-mute uppercase"
+                  >
+                    {{ group.title }}
+                    <span class="tabular-nums text-ink-faint/70">{{ group.links.length }}</span>
+                  </p>
+                  <ul class="grid grid-cols-2 gap-x-1">
+                    @for (link of group.links; track link.path) {
+                      <li>
+                        <a
+                          [routerLink]="link.path"
+                          routerLinkActive="is-active"
+                          ariaCurrentWhenActive="page"
+                          [routerLinkActiveOptions]="{ exact: link.path === '/docs' }"
+                          (click)="menuOpen.set(false)"
+                          class="doc-menu-link"
+                          >{{ link.label }}</a
+                        >
+                      </li>
+                    }
+                  </ul>
+                </div>
+              } @empty {
+                <p class="py-4 text-center font-mono text-xs text-ink-mute">未找到匹配的文档章节</p>
+              }
+              <a
+                routerLink="/playground"
+                (click)="menuOpen.set(false)"
+                class="mt-1 flex items-center justify-between rounded-xl bg-ink-950 px-3.5 py-3 text-sm font-semibold text-white"
+              >
+                <span class="flex items-center gap-2">
+                  <span class="inline-block size-1.5 rounded-full bg-jade animate-live"></span>
+                  Playground
+                </span>
+                <span class="font-mono text-[11px] font-normal text-white/50">双渲染器</span>
+              </a>
             </div>
-            @if (toc().length > 1) {
-              <div class="mb-3 overflow-hidden rounded-lg border border-line-warm bg-paper/60">
-                <button
-                  type="button"
-                  (click)="mobileTocOpen.set(!mobileTocOpen())"
-                  [attr.aria-expanded]="mobileTocOpen()"
-                  aria-controls="mobile-toc-list"
-                  class="flex w-full cursor-pointer items-center justify-between gap-2 px-3 py-2 font-mono text-xs font-semibold tracking-wider text-ink-mute"
+          }
+        </nav>
+
+        <div
+          class="grid gap-8 lg:grid-cols-[248px_minmax(0,1fr)] xl:grid-cols-[248px_minmax(0,1fr)_216px] xl:gap-10"
+        >
+          <aside class="hidden lg:block">
+            <div class="sticky top-24">
+              <div class="flex items-center justify-between pb-3">
+                <span class="font-display text-sm font-bold text-ink">文档</span>
+                <span
+                  class="rounded-full border border-line-warm bg-white/70 px-2 py-0.5 font-mono text-[10px] tabular-nums text-ink-mute"
+                  >{{ flat.length }} 篇</span
                 >
-                  <span>本页目录</span>
-                  <span class="flex items-center gap-2">
-                    <span class="tabular-nums text-ink-faint">{{ toc().length }}</span>
+              </div>
+              <div class="relative">
+                <svg
+                  viewBox="0 0 20 20"
+                  class="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="9" r="6" />
+                  <path d="m13.5 13.5 3.5 3.5" />
+                </svg>
+                <input
+                  #searchInput
+                  type="search"
+                  [value]="searchQuery()"
+                  (input)="onSearch($event)"
+                  (keydown.escape)="onSearchEscape($event)"
+                  placeholder="筛选文档标题…"
+                  aria-label="筛选文档标题（按 / 聚焦）"
+                  class="w-full rounded-xl border border-line-warm bg-white/80 py-2 pr-8 pl-8 text-xs text-ink shadow-2xs placeholder:text-ink-faint transition-colors focus:border-ember/50 focus:bg-white focus:outline-none"
+                />
+                @if (searchQuery()) {
+                  <button
+                    type="button"
+                    (click)="clearSearch()"
+                    aria-label="清空筛选"
+                    class="absolute top-1/2 right-2 -translate-y-1/2 rounded px-1.5 py-0.5 font-mono text-xs text-ink-mute hover:text-ink"
+                  >
+                    ×
+                  </button>
+                } @else {
+                  <kbd
+                    aria-hidden="true"
+                    class="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded-md border border-line-warm bg-canvas px-1.5 py-0.5 font-mono text-[10px] leading-none text-ink-faint"
+                    >/</kbd
+                  >
+                }
+              </div>
+              <div
+                #sideNav
+                class="quiet-scroll scroll-fade-y -ml-1 mt-4 max-h-[calc(100dvh-13rem)] overflow-y-auto pt-1 pr-2 pb-4 pl-1"
+              >
+                @for (group of filteredNav(); track group.title) {
+                  <p
+                    class="mt-5 mb-1.5 flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-mute uppercase first:mt-0"
+                  >
+                    <span>{{ group.title }}</span>
+                    <span class="h-px flex-1 bg-line-warm" aria-hidden="true"></span>
+                    <span class="tabular-nums text-[10px] font-normal text-ink-faint">{{
+                      group.links.length
+                    }}</span>
+                  </p>
+                  <ul class="doc-nav-group">
+                    @for (link of group.links; track link.path) {
+                      <li>
+                        <a
+                          [routerLink]="link.path"
+                          routerLinkActive="is-active"
+                          ariaCurrentWhenActive="page"
+                          [routerLinkActiveOptions]="{ exact: link.path === '/docs' }"
+                          class="doc-nav-link"
+                          >{{ link.label }}</a
+                        >
+                      </li>
+                    }
+                  </ul>
+                } @empty {
+                  <p class="py-6 text-center font-mono text-xs text-ink-mute">
+                    未找到匹配的文档章节
+                  </p>
+                }
+                <a
+                  routerLink="/playground"
+                  class="group mt-7 block rounded-2xl border border-white/10 bg-ink-950 p-4 text-white shadow-panel transition-all duration-300 hover:-translate-y-0.5 hover:border-ember/40"
+                >
+                  <span class="flex items-center gap-2 font-display text-sm font-bold">
+                    <span class="inline-block size-1.5 rounded-full bg-jade animate-live"></span>
+                    Playground
                     <svg
-                      viewBox="0 0 24 24"
-                      class="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                      [class.rotate-180]="mobileTocOpen()"
+                      viewBox="0 0 16 16"
+                      class="ml-auto size-3.5 text-white/35 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-ember-glow"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2"
+                      stroke-width="1.8"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                       aria-hidden="true"
                     >
-                      <path d="m6 9 6 6 6-6" />
+                      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
                     </svg>
                   </span>
-                </button>
-                @if (mobileTocOpen()) {
-                  <ul id="mobile-toc-list" class="border-t border-line-warm px-1.5 pt-1 pb-1.5">
+                  <span class="mt-1.5 block text-xs leading-relaxed text-white/50"
+                    >逐条播放协议消息，同时驱动 Angular 与 React。</span
+                  >
+                </a>
+              </div>
+            </div>
+          </aside>
+
+          <article
+            #contentHost
+            class="relative min-w-0 overflow-hidden rounded-[1.75rem] border border-line-warm/80 bg-white px-5 py-7 shadow-card sm:px-9 sm:py-10 lg:px-12 lg:py-12"
+            appDocEnhance
+          >
+            <div
+              class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ember/50 to-transparent"
+              aria-hidden="true"
+            ></div>
+            <router-outlet />
+
+            <nav
+              class="mt-12 grid gap-3 border-t border-line-warm pt-6 sm:grid-cols-2"
+              aria-label="上一节 / 下一节"
+            >
+              @if (prev(); as p) {
+                <a [routerLink]="p.path" class="doc-pager group">
+                  <span
+                    class="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-ink-mute uppercase"
+                  >
+                    <svg
+                      viewBox="0 0 16 16"
+                      class="size-3 transition-transform duration-300 group-hover:-translate-x-0.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" />
+                    </svg>
+                    <span>上一节</span>
+                  </span>
+                  <span
+                    class="font-display text-sm leading-snug font-bold text-ink transition-colors duration-300 group-hover:text-ember-deep"
+                    >{{ p.label }}</span
+                  >
+                </a>
+              } @else {
+                <span class="hidden sm:block"></span>
+              }
+              @if (next(); as n) {
+                <a [routerLink]="n.path" class="doc-pager group sm:items-end sm:text-right">
+                  <span
+                    class="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] text-ink-mute uppercase"
+                  >
+                    <span>下一节</span>
+                    <svg
+                      viewBox="0 0 16 16"
+                      class="size-3 transition-transform duration-300 group-hover:translate-x-0.5"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+                    </svg>
+                  </span>
+                  <span
+                    class="font-display text-sm leading-snug font-bold text-ink transition-colors duration-300 group-hover:text-ember-deep"
+                    >{{ n.label }}</span
+                  >
+                </a>
+              }
+            </nav>
+          </article>
+
+          <aside class="hidden xl:block">
+            @if (toc().length > 1) {
+              <div class="sticky top-24">
+                <div class="flex items-center justify-between pb-2">
+                  <span
+                    class="font-mono text-[10px] font-semibold tracking-[0.14em] text-ink-mute uppercase"
+                    >本页目录</span
+                  >
+                  <span class="font-mono text-[10px] tabular-nums text-ink-faint">{{
+                    toc().length
+                  }}</span>
+                </div>
+                <div
+                  class="mb-3 h-0.5 overflow-hidden rounded-full bg-line-warm"
+                  aria-hidden="true"
+                >
+                  <div
+                    class="h-full rounded-full bg-gradient-to-r from-ember to-saffron transition-[width] duration-150"
+                    [style.width.%]="readPct()"
+                  ></div>
+                </div>
+                <nav
+                  class="quiet-scroll -ml-1 max-h-[calc(100dvh-14rem)] overflow-y-auto pt-1 pr-1 pl-1"
+                  aria-label="本页目录"
+                >
+                  <ul class="doc-toc-group">
                     @for (item of toc(); track item.id) {
                       <li>
                         <a
                           [href]="tocHref(item.id)"
-                          (click)="jumpFromMenu($event, item.id)"
-                          class="doc-menu-link"
-                          [class.pl-5]="item.level === 3"
-                          [class.text-xs]="item.level === 3"
+                          (click)="jump($event, item.id)"
+                          [attr.aria-current]="activeId() === item.id ? 'location' : null"
+                          class="doc-toc-link"
+                          [class.is-sub]="item.level === 3"
                           [class.is-active]="activeId() === item.id"
                           >{{ item.text }}</a
                         >
                       </li>
                     }
                   </ul>
-                }
-              </div>
-            }
-            @for (group of filteredNav(); track group.title) {
-              <div class="mb-3.5 last:mb-0">
-                <p
-                  class="mb-1 flex items-baseline gap-2 px-1 font-mono text-xs font-semibold tracking-wider text-ink-mute"
-                >
-                  {{ group.title }}
-                  <span class="tabular-nums text-ink-faint/70">{{ group.links.length }}</span>
-                </p>
-                <ul class="grid grid-cols-2 gap-x-1">
-                  @for (link of group.links; track link.path) {
-                    <li>
-                      <a
-                        [routerLink]="link.path"
-                        routerLinkActive="is-active"
-                        ariaCurrentWhenActive="page"
-                        [routerLinkActiveOptions]="{ exact: link.path === '/docs' }"
-                        (click)="menuOpen.set(false)"
-                        class="doc-menu-link"
-                        >{{ link.label }}</a
-                      >
-                    </li>
-                  }
-                </ul>
-              </div>
-            } @empty {
-              <p class="py-4 text-center font-mono text-xs text-ink-mute">未找到匹配的文档章节</p>
-            }
-            <a
-              routerLink="/playground"
-              (click)="menuOpen.set(false)"
-              class="mt-1 flex items-center justify-between rounded-lg bg-ink-900 px-3 py-2.5 text-sm font-semibold text-white"
-            >
-              <span>Playground</span>
-              <span class="font-mono text-xs font-normal text-white/60">双渲染器</span>
-            </a>
-          </div>
-        }
-      </nav>
-
-      <div
-        class="grid gap-8 lg:grid-cols-[236px_minmax(0,1fr)] xl:grid-cols-[236px_minmax(0,1fr)_208px] xl:gap-9"
-      >
-        <aside class="hidden lg:block">
-          <div class="sticky top-24">
-            <div class="flex items-baseline justify-between border-b border-line-warm pb-2.5">
-              <span class="font-mono text-xs font-semibold tracking-wider text-ink-mute"
-                >文档目录</span
-              >
-              <span class="font-mono text-xs tabular-nums text-ink-mute">{{ flat.length }} 篇</span>
-            </div>
-            <div class="relative mt-3">
-              <svg
-                viewBox="0 0 20 20"
-                class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-ink-faint"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="9" cy="9" r="6" />
-                <path d="m13.5 13.5 3.5 3.5" />
-              </svg>
-              <input
-                #searchInput
-                type="search"
-                [value]="searchQuery()"
-                (input)="onSearch($event)"
-                (keydown.escape)="onSearchEscape($event)"
-                placeholder="筛选文档标题…"
-                aria-label="筛选文档标题（按 / 聚焦）"
-                class="w-full rounded-lg border border-line-warm bg-card/85 py-1.5 pr-7 pl-8 text-xs text-ink placeholder:text-ink-faint transition-colors focus:border-blue focus:bg-white focus:outline-none"
-              />
-              @if (searchQuery()) {
+                </nav>
                 <button
                   type="button"
-                  (click)="clearSearch()"
-                  aria-label="清空筛选"
-                  class="absolute top-1/2 right-1.5 -translate-y-1/2 rounded px-1.5 py-0.5 font-mono text-xs text-ink-mute hover:text-ink"
+                  (click)="toTop()"
+                  class="pressable mt-4 inline-flex items-center gap-1.5 rounded-full border border-line-warm bg-white/70 px-3 py-1.5 font-mono text-[11px] text-ink-mute transition-colors duration-300 hover:border-ember/40 hover:text-ember-deep"
                 >
-                  ×
+                  <svg
+                    viewBox="0 0 16 16"
+                    class="size-3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 13V3M4 7l4-4 4 4" />
+                  </svg>
+                  <span>回到顶部</span>
                 </button>
-              } @else {
-                <kbd
-                  aria-hidden="true"
-                  class="pointer-events-none absolute top-1/2 right-2 -translate-y-1/2 rounded border border-line-warm bg-paper px-1.5 py-0.5 font-mono text-[10px] leading-none text-ink-faint"
-                  >/</kbd
-                >
-              }
-            </div>
-            <div
-              #sideNav
-              class="quiet-scroll scroll-fade-y -ml-1 mt-3 max-h-[calc(100dvh-12.5rem)] overflow-y-auto pt-1 pr-2 pb-4 pl-1"
-            >
-              @for (group of filteredNav(); track group.title) {
-                <p
-                  class="mt-5 mb-1.5 flex items-center justify-between font-mono text-xs font-semibold tracking-wider text-ink-mute first:mt-0"
-                >
-                  <span>{{ group.title }}</span>
-                  <span class="tabular-nums text-[11px] font-normal text-ink-faint">{{
-                    group.links.length
-                  }}</span>
-                </p>
-                <ul class="doc-nav-group">
-                  @for (link of group.links; track link.path) {
-                    <li>
-                      <a
-                        [routerLink]="link.path"
-                        routerLinkActive="is-active"
-                        ariaCurrentWhenActive="page"
-                        [routerLinkActiveOptions]="{ exact: link.path === '/docs' }"
-                        class="doc-nav-link"
-                        >{{ link.label }}</a
-                      >
-                    </li>
-                  }
-                </ul>
-              } @empty {
-                <p class="py-6 text-center font-mono text-xs text-ink-mute">未找到匹配的文档章节</p>
-              }
-              <a
-                routerLink="/playground"
-                class="mt-7 block rounded-xl border border-ink-900 bg-ink-900 p-3.5 text-white shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-bright/50"
-              >
-                <span class="flex items-center gap-2 font-display text-sm font-bold">
-                  <span class="inline-block h-1.5 w-1.5 rounded-full bg-green animate-live"></span>
-                  Playground
-                </span>
-                <span class="mt-1 block text-xs leading-relaxed text-white/60"
-                  >逐条播放协议消息，同时驱动 Angular 与 React。</span
-                >
-              </a>
-            </div>
-          </div>
-        </aside>
-
-        <article
-          #contentHost
-          class="min-w-0 rounded-2xl border border-line-warm bg-card px-5 py-6 shadow-lift sm:px-8 sm:py-8 lg:px-10 lg:py-10"
-          appDocEnhance
-        >
-          <router-outlet />
-
-          <nav
-            class="mt-12 grid gap-3 border-t border-line-warm pt-6 sm:grid-cols-2"
-            aria-label="上一节 / 下一节"
-          >
-            @if (prev(); as p) {
-              <a [routerLink]="p.path" class="doc-pager group">
-                <span
-                  class="inline-flex items-center gap-1 font-mono text-xs tracking-wider text-ink-mute"
-                >
-                  <span>上一节</span>
-                </span>
-                <span
-                  class="mt-1 block font-display text-sm font-bold leading-snug text-ink transition-colors duration-300 group-hover:text-blue-deep"
-                  >{{ p.label }}</span
-                >
-              </a>
-            } @else {
-              <span class="hidden sm:block"></span>
-            }
-            @if (next(); as n) {
-              <a [routerLink]="n.path" class="doc-pager group sm:text-right">
-                <span
-                  class="inline-flex items-center gap-1 font-mono text-xs tracking-wider text-ink-mute"
-                >
-                  <span>下一节</span>
-                </span>
-                <span
-                  class="mt-1 block font-display text-sm font-bold leading-snug text-ink transition-colors duration-300 group-hover:text-blue-deep"
-                  >{{ n.label }}</span
-                >
-              </a>
-            }
-          </nav>
-        </article>
-
-        <aside class="hidden xl:block">
-          @if (toc().length > 1) {
-            <div class="sticky top-24">
-              <div class="flex items-baseline justify-between border-b border-line-warm pb-2.5">
-                <span class="font-mono text-xs font-semibold tracking-wider text-ink-mute"
-                  >本页目录</span
-                >
-                <span class="font-mono text-xs tabular-nums text-ink-mute">{{ toc().length }}</span>
               </div>
-              <nav
-                class="quiet-scroll -ml-1 max-h-[calc(100dvh-12rem)] overflow-y-auto pt-3 pr-1 pl-1"
-                aria-label="本页目录"
-              >
-                <ul class="doc-toc-group">
-                  @for (item of toc(); track item.id) {
-                    <li>
-                      <a
-                        [href]="tocHref(item.id)"
-                        (click)="jump($event, item.id)"
-                        [attr.aria-current]="activeId() === item.id ? 'location' : null"
-                        class="doc-toc-link"
-                        [class.is-sub]="item.level === 3"
-                        [class.is-active]="activeId() === item.id"
-                        >{{ item.text }}</a
-                      >
-                    </li>
-                  }
-                </ul>
-              </nav>
-              <button
-                type="button"
-                (click)="toTop()"
-                class="pressable -ml-1 mt-3 inline-flex items-center gap-1 rounded px-1.5 py-1 font-mono text-xs text-ink-faint transition-colors duration-300 hover:text-blue-deep"
-              >
-                <span>回到顶部</span>
-              </button>
-            </div>
-          }
-        </aside>
+            }
+          </aside>
+        </div>
       </div>
     </div>
   `,
   styles: `
     .doc-pager {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
       border: 1px solid var(--color-line-warm);
-      border-radius: 0.75rem;
-      background: var(--color-paper);
-      padding: 0.8rem 1rem 0.9rem;
+      border-radius: 1rem;
+      background: var(--color-canvas);
+      padding: 0.95rem 1.1rem 1rem;
       transition:
         border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
@@ -457,7 +466,7 @@ const FLAT: DocLink[] = NAV.flatMap((group) => group.links);
         transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .doc-pager:hover {
-      border-color: rgb(26 115 232 / 0.45);
+      border-color: rgb(233 79 43 / 0.4);
       background: #ffffff;
       box-shadow: var(--shadow-lift);
       transform: translateY(-2px);
@@ -492,6 +501,7 @@ export class DocsLayout implements OnDestroy {
 
   protected readonly toc = signal<{ id: string; text: string; level: 2 | 3 }[]>([]);
   protected readonly activeId = signal('');
+  protected readonly readPct = signal(0);
 
   private lastPath = '';
   private ticking = false;
@@ -663,7 +673,13 @@ export class DocsLayout implements OnDestroy {
   private spy(): void {
     const items = this.toc();
     const host = this.contentHost()?.nativeElement;
-    if (!items.length || !host) return;
+    if (!host) return;
+    const rect = host.getBoundingClientRect();
+    const articleTop = rect.top + window.scrollY;
+    const total = Math.max(1, rect.height - window.innerHeight);
+    const scrolled = window.scrollY - articleTop;
+    this.readPct.set(Math.min(100, Math.max(0, (scrolled / total) * 100)));
+    if (!items.length) return;
     let current = items[0].id;
     for (const item of items) {
       const el = host.querySelector<HTMLElement>('#' + CSS.escape(item.id));

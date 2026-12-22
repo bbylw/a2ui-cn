@@ -15,21 +15,34 @@ interface MessageTab {
   selector: 'app-protocol-peek',
   imports: [CodeBlock, RouterLink, RevealDirective],
   template: `
-    <section class="bg-paper py-16 lg:py-24" id="protocol">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <section class="relative overflow-hidden bg-ink-950 py-20 text-white lg:py-28" id="protocol">
+      <div class="dot-grid-dark absolute inset-0" aria-hidden="true"></div>
+      <div
+        class="pointer-events-none absolute -top-24 right-1/4 h-72 w-96 rounded-full bg-ember/12 blur-[100px]"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute bottom-[-8rem] left-[-6rem] h-72 w-72 rounded-full bg-cobalt/15 blur-[100px]"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
         <div class="max-w-2xl" appReveal>
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-deep">
-            消息契约
+          <p
+            class="inline-flex items-center gap-2.5 font-mono text-[11px] font-semibold tracking-[0.2em] text-ember-glow uppercase"
+          >
+            <span class="inline-block h-px w-6 bg-ember" aria-hidden="true"></span>
+            04 / 消息契约
           </p>
           <h2
-            class="mt-2 text-balance font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl"
+            class="mt-4 text-balance font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem]"
           >
-            协议一瞥
+            协议<span class="text-gradient-ember">一瞥</span>
           </h2>
-          <p class="mt-4 text-pretty text-base leading-relaxed text-ink-soft">
+          <p class="mt-4 text-pretty text-base leading-relaxed text-white/55">
             每条消息都是一个带
             <code
-              class="rounded bg-blue-tint px-1.5 py-0.5 font-mono text-xs font-medium text-blue-deep"
+              class="rounded-md border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-xs text-cobalt-glow"
               >version</code
             >
             字段和单一消息键的 JSON 对象。四种核心消息管理界面的整个生命周期，v1.0
@@ -37,14 +50,14 @@ interface MessageTab {
           </p>
         </div>
 
-        <div class="mt-10 grid gap-6 lg:grid-cols-[16.5rem_1fr]" appReveal="120">
+        <div class="mt-10 grid gap-6 lg:grid-cols-[17rem_1fr]" appReveal="120">
           <div
             class="lp-hscroll flex gap-2 overflow-x-auto lg:flex-col"
             role="tablist"
             aria-label="消息类型"
             (keydown)="onTabKeydown($event)"
           >
-            @for (tab of tabs; track tab.key) {
+            @for (tab of tabs; track tab.key; let i = $index) {
               <button
                 type="button"
                 role="tab"
@@ -52,28 +65,37 @@ interface MessageTab {
                 [attr.aria-selected]="active() === tab.key"
                 [attr.tabindex]="active() === tab.key ? 0 : -1"
                 (click)="selectTab(tab.key, $event)"
-                class="pressable relative shrink-0 rounded-xl border px-4 py-3 text-left transition-colors duration-300 lg:shrink aria-selected:after:absolute aria-selected:after:inset-x-3 aria-selected:after:bottom-0 aria-selected:after:border-b-2 aria-selected:after:border-blue lg:aria-selected:after:inset-x-auto lg:aria-selected:after:inset-y-2.5 lg:aria-selected:after:left-0 lg:aria-selected:after:border-b-0 lg:aria-selected:after:border-l-3"
+                class="pressable relative shrink-0 rounded-2xl border px-4 py-3.5 text-left transition-all duration-300 lg:shrink"
                 [class]="
                   active() === tab.key
-                    ? 'border-blue/40 bg-blue-tint shadow-2xs'
-                    : 'border-line-warm bg-white hover:border-blue/30 hover:bg-blue-tint/35'
+                    ? 'border-ember/40 bg-ember/[0.08] shadow-[inset_0_0_0_1px_rgb(233_79_43/0.12)]'
+                    : 'border-white/8 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.05]'
                 "
               >
                 <span
-                  class="block font-mono text-sm font-semibold"
-                  [class.text-blue-deep]="active() === tab.key"
-                  [class.text-ink]="active() !== tab.key"
-                  >{{ tab.title }}</span
-                >
+                  class="absolute inset-y-3 left-0 w-0.5 rounded-full bg-ember transition-opacity duration-300"
+                  [class.opacity-100]="active() === tab.key"
+                  [class.opacity-0]="active() !== tab.key"
+                  aria-hidden="true"
+                ></span>
+                <span class="flex items-center justify-between gap-3">
+                  <span
+                    class="font-mono text-sm font-semibold"
+                    [class.text-white]="active() === tab.key"
+                    [class.text-white/60]="active() !== tab.key"
+                    >{{ tab.title }}</span
+                  >
+                  <span class="font-mono text-[10px] tabular-nums text-white/25">0{{ i + 1 }}</span>
+                </span>
                 <span
-                  class="mt-1 inline-flex items-center gap-1.5 font-mono text-xs"
-                  [class.text-amber-deep]="tab.direction.startsWith('renderer')"
-                  [class.text-ink-mute]="!tab.direction.startsWith('renderer')"
+                  class="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[11px]"
+                  [class.text-saffron]="tab.direction.startsWith('renderer')"
+                  [class.text-cobalt-glow]="!tab.direction.startsWith('renderer')"
                 >
                   <span
                     class="inline-block size-1.5 rounded-full"
-                    [class.bg-amber]="tab.direction.startsWith('renderer')"
-                    [class.bg-blue]="!tab.direction.startsWith('renderer')"
+                    [class.bg-saffron]="tab.direction.startsWith('renderer')"
+                    [class.bg-cobalt-bright]="!tab.direction.startsWith('renderer')"
                     aria-hidden="true"
                   ></span>
                   {{ tab.direction }}
@@ -81,14 +103,17 @@ interface MessageTab {
               </button>
             }
           </div>
-          <div class="min-w-0">
+
+          <div
+            class="min-w-0 rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-5 backdrop-blur sm:p-6"
+          >
             @for (tab of [activeTab()]; track tab.key) {
               <div
                 role="tabpanel"
                 [attr.aria-labelledby]="'protocol-tab-' + tab.key"
                 class="animate-rise"
               >
-                <p class="mb-4 min-h-12 text-pretty text-sm leading-relaxed text-ink-soft">
+                <p class="mb-4 min-h-12 text-pretty text-sm leading-relaxed text-white/55">
                   {{ tab.description }}
                 </p>
                 <app-code [code]="tab.code" lang="json" [label]="tab.title + ' · v1.0'" />
@@ -100,9 +125,21 @@ interface MessageTab {
         <p class="mt-8" appReveal="200">
           <a
             routerLink="/docs/messages"
-            class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-deep underline decoration-blue-deep/30 underline-offset-4 transition-colors duration-300 hover:decoration-blue-deep"
+            class="group inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors duration-300 hover:text-ember-glow"
           >
             <span>查看完整消息参考（含双向函数调用）</span>
+            <svg
+              viewBox="0 0 16 16"
+              class="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+            </svg>
           </a>
         </p>
       </div>

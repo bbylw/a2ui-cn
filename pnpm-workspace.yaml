@@ -3,6 +3,10 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+# @a2ui/web_core 0.19.0's GenericBinder still inspects Zod 3 internals
+# (_def.typeName), so force the last Zod 3 release until upstream supports Zod 4.
+overrides:
+  zod: 3.25.76
 minimumReleaseAgeExclude:
   - '@a2ui/angular@0.19.0'
   - '@a2ui/markdown-it@0.2.7'

@@ -114,10 +114,14 @@ import { RouterLink } from '@angular/router';
       <div class="not-prose mt-6 grid gap-3 sm:grid-cols-3">
         <a
           routerLink="/docs/quickstart"
-          class="group rounded-xl border border-line-cool bg-card p-5 shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:border-blue/50"
+          class="group rounded-2xl border border-line-warm bg-canvas/60 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-ember/40 hover:bg-white hover:shadow-lift"
         >
           <span
-            class="font-display text-base font-bold text-ink transition-colors duration-300 group-hover:text-blue-deep"
+            class="inline-flex size-8 items-center justify-center rounded-lg bg-ember-tint font-mono text-[11px] font-bold text-ember-deep"
+            >01</span
+          >
+          <span
+            class="mt-3 block font-display text-base font-bold text-ink transition-colors duration-300 group-hover:text-ember-deep"
             >快速开始</span
           >
           <span class="mt-1.5 block text-xs leading-relaxed text-ink-soft sm:text-sm"
@@ -126,10 +130,14 @@ import { RouterLink } from '@angular/router';
         </a>
         <a
           routerLink="/docs/concepts"
-          class="group rounded-xl border border-line-cool bg-card p-5 shadow-lift transition-all duration-300 hover:-translate-y-0.5 hover:border-blue/50"
+          class="group rounded-2xl border border-line-warm bg-canvas/60 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-ember/40 hover:bg-white hover:shadow-lift"
         >
           <span
-            class="font-display text-base font-bold text-ink transition-colors duration-300 group-hover:text-blue-deep"
+            class="inline-flex size-8 items-center justify-center rounded-lg bg-ember-tint font-mono text-[11px] font-bold text-ember-deep"
+            >02</span
+          >
+          <span
+            class="mt-3 block font-display text-base font-bold text-ink transition-colors duration-300 group-hover:text-ember-deep"
             >核心概念</span
           >
           <span class="mt-1.5 block text-xs leading-relaxed text-ink-soft sm:text-sm"
@@ -138,10 +146,14 @@ import { RouterLink } from '@angular/router';
         </a>
         <a
           routerLink="/playground"
-          class="group rounded-xl border border-ink-900 bg-ink-900 p-5 shadow-panel transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-bright/50"
+          class="group rounded-2xl border border-white/10 bg-ink-950 p-5 shadow-panel transition-all duration-300 hover:-translate-y-0.5 hover:border-ember/40"
         >
-          <span class="font-display text-base font-bold text-white">Playground</span>
-          <span class="mt-1.5 block text-xs leading-relaxed text-white/65 sm:text-sm"
+          <span
+            class="inline-flex size-8 items-center justify-center rounded-lg bg-white/10 font-mono text-[11px] font-bold text-ember-glow"
+            >03</span
+          >
+          <span class="mt-3 block font-display text-base font-bold text-white">Playground</span>
+          <span class="mt-1.5 block text-xs leading-relaxed text-white/55 sm:text-sm"
             >在本站直接播放、编辑协议消息，观察双渲染器实时响应。</span
           >
         </a>

@@ -12,7 +12,7 @@ const badgeVariants = cva(
         outline: 'border-line-cool bg-white text-ink',
         info: 'border-blue/25 bg-blue-tint text-blue-deep',
         success: 'border-green/25 bg-green-tint text-green-deep',
-        warning: 'border-amber/30 bg-amber-tint text-[#8a6400]',
+        warning: 'border-amber/30 bg-amber-tint text-amber-deep',
         danger: 'border-red/25 bg-red-tint text-red-deep',
         dark: 'border-line-dark bg-ink-800 text-ink-faint',
       },

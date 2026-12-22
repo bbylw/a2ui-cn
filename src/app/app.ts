@@ -1,14 +1,24 @@
-import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { CommandPalette } from './shared/command-palette';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommandPalette],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App implements OnDestroy {
   protected readonly menuOpen = signal(false);
+  protected readonly paletteOpen = signal(false);
   protected readonly year = new Date().getFullYear();
   protected readonly scrolled = signal(false);
   protected readonly scrollPct = signal(0);
@@ -19,6 +29,7 @@ export class App implements OnDestroy {
     CSS.supports('animation-timeline', 'scroll()');
 
   private readonly router = inject(Router);
+  private readonly searchBtn = viewChild<ElementRef<HTMLButtonElement>>('searchBtn');
   protected readonly currentPath = signal(this.router.url.split(/[?#]/)[0]);
   protected readonly isSpecRoute = computed(() => {
     const p = this.currentPath();
@@ -37,12 +48,22 @@ export class App implements OnDestroy {
   };
 
   private readonly onKeydown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') this.menuOpen.set(false);
+    if (e.key === 'Escape') {
+      this.menuOpen.set(false);
+      this.paletteOpen.set(false);
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (this.paletteOpen()) this.closePalette();
+      else this.openPalette();
+    }
   };
 
   private readonly routerSub = this.router.events.subscribe((e) => {
     if (e instanceof NavigationEnd) {
       this.menuOpen.set(false);
+      this.paletteOpen.set(false);
       this.currentPath.set(this.router.url.split(/[?#]/)[0]);
       setTimeout(this.onScroll);
     }
@@ -66,6 +87,16 @@ export class App implements OnDestroy {
 
   protected closeMenu(): void {
     this.menuOpen.set(false);
+  }
+
+  protected openPalette(): void {
+    this.menuOpen.set(false);
+    this.paletteOpen.set(true);
+  }
+
+  protected closePalette(): void {
+    this.paletteOpen.set(false);
+    this.searchBtn()?.nativeElement.focus();
   }
 
   protected toTop(): void {

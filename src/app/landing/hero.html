@@ -1,64 +1,72 @@
-<section class="aurora relative overflow-hidden">
-  <div class="blueprint absolute inset-0" aria-hidden="true"></div>
+<section class="relative isolate overflow-hidden bg-ink-950 text-white">
+  <div class="dot-grid-dark absolute inset-0" aria-hidden="true"></div>
   <div
-    class="relative mx-auto grid max-w-7xl gap-12 px-4 pb-14 pt-12 sm:px-6 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-10 lg:pb-16 lg:pt-16"
-  >
-    <div class="hero-enter">
-      <p
-        class="inline-flex items-center gap-2 rounded-md border border-green/30 bg-green-tint px-3 py-1 text-xs font-semibold text-[#1e6b34]"
-      >
-        <span
-          class="inline-block size-2 rounded-full bg-green animate-live"
-          aria-hidden="true"
-        ></span>
-        v1.0 协议已稳定 · 2026-11-11 发布
-      </p>
-      <h1
-        class="mt-6 max-w-2xl text-balance font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl"
-      >
-        <span class="line-mask"><span class="line-inner">智能体描述界面，</span></span>
-        <span class="line-mask"
-          ><span
-            class="line-inner bg-linear-to-r from-blue-deep via-blue to-blue-bright bg-clip-text text-transparent"
-            >应用原生渲染。</span
-          ></span
-        >
-      </h1>
-      <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-ink-soft sm:text-lg">
-        A2UI（Agent-to-User Interface）是 Google 发起的开源生成式 UI 协议。智能体输出声明式 JSON
-        消息流，客户端用 React、Angular、Flutter 等框架的<strong class="font-semibold text-ink"
-          >原生组件</strong
-        >渲染，不执行任何不可信代码。
-      </p>
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+    class="animate-drift pointer-events-none absolute -top-40 -left-24 h-[34rem] w-[34rem] rounded-full bg-ember/20 blur-[110px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -top-24 right-[-8rem] h-[32rem] w-[32rem] rounded-full bg-cobalt/25 blur-[110px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute bottom-[-12rem] left-1/3 h-[26rem] w-[26rem] rounded-full bg-jade/12 blur-[100px]"
+    aria-hidden="true"
+  ></div>
+  <div class="grain absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 lg:pt-20 lg:pb-20">
+    <div class="grid gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-12">
+      <div class="hero-enter">
         <a
-          routerLink="/docs/quickstart"
-          class="pressable inline-flex h-11 items-center gap-2 rounded-lg bg-blue px-6 text-base font-semibold text-white shadow-glow-blue transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-deep"
+          routerLink="/docs/spec-v1-protocol"
+          class="group inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] py-1.5 pr-3 pl-1.5 font-mono text-[11px] font-medium tracking-wide text-white/65 backdrop-blur transition-colors duration-300 hover:border-ember/40 hover:text-white"
         >
-          <span>快速开始</span>
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full bg-ember/15 px-2 py-0.5 font-semibold text-ember-glow"
+          >
+            <span
+              class="inline-block size-1.5 rounded-full bg-ember animate-live"
+              aria-hidden="true"
+            ></span>
+            v1.0
+          </span>
+          <span>协议已稳定 · 2026-11-11 发布</span>
+          <svg
+            viewBox="0 0 16 16"
+            class="size-3 text-white/35 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-ember-glow"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
+          </svg>
         </a>
-        <a
-          routerLink="/playground"
-          class="pressable inline-flex h-11 items-center rounded-lg border border-ink/15 bg-white px-6 text-base font-semibold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-blue/50 hover:text-blue-deep"
+
+        <h1
+          class="mt-7 max-w-2xl font-display text-[2.6rem] leading-[1.08] font-bold tracking-[-0.03em] sm:text-6xl lg:text-[4.1rem]"
         >
-          打开 Playground
-        </a>
-      </div>
-      <button
-        type="button"
-        (click)="copyInstall()"
-        class="group pressable mt-5 inline-flex max-w-full items-center gap-3 rounded-lg border border-line-dark bg-ink-950 px-4 py-2.5 font-mono text-xs text-[#d7e2f4] transition-all duration-300 hover:border-blue-bright/60 sm:text-sm"
-        title="复制安装命令"
-      >
-        <span class="text-blue-glow">$</span>
-        <span class="truncate">{{ installCmd }}</span>
-        <span
-          class="inline-flex shrink-0 items-center gap-1 rounded border border-white/10 bg-white/5 px-2 py-0.5 text-xs text-ink-faint transition-colors duration-300 group-hover:border-blue-bright/40 group-hover:text-blue-glow"
-        >
-          @if (copied()) {
+          <span class="line-mask"><span class="line-inner">智能体描述界面，</span></span>
+          <span class="line-mask"
+            ><span class="line-inner hero-gradient">应用原生渲染。</span></span
+          >
+        </h1>
+
+        <p class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/60 sm:text-lg">
+          A2UI（Agent-to-User Interface）是 Google 发起的开源生成式 UI 协议。智能体输出声明式 JSON
+          消息流，客户端用 React、Angular、Flutter 等框架的<strong class="font-semibold text-white"
+            >原生组件</strong
+          >渲染，不执行任何不可信代码。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a routerLink="/docs/quickstart" class="btn btn-ember">
+            <span>快速开始</span>
             <svg
               viewBox="0 0 16 16"
-              class="size-3.5 text-green"
+              class="size-4"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
@@ -66,158 +74,266 @@
               stroke-linejoin="round"
               aria-hidden="true"
             >
-              <path d="M3 8.5l3.5 3.5L13 5" />
+              <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" />
             </svg>
-            <span class="text-[#7ee2a8]">已复制</span>
-          } @else {
-            <svg
-              viewBox="0 0 16 16"
-              class="size-3.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="5" y="5" width="8" height="8" rx="1.5" />
-              <path d="M3 11V3.5A.5.5 0 0 1 3.5 3H11" />
-            </svg>
-            <span>复制</span>
-          }
-        </span>
-      </button>
-      <div class="mt-8">
-        <p class="text-xs font-semibold tracking-wide text-ink-mute">一次生成，处处渲染</p>
-        <ul class="mt-3 flex flex-wrap gap-2">
-          @for (r of renderers; track r.name) {
-            <li
-              class="inline-flex items-center gap-1.5 rounded-md border border-line-warm bg-white/80 px-2.5 py-1 text-xs font-medium text-ink-soft"
-            >
-              <span class="inline-block size-1.5 rounded-full {{ r.dot }}" aria-hidden="true"></span
-              >{{ r.name }}
-            </li>
-          }
-        </ul>
-      </div>
-    </div>
+          </a>
+          <a routerLink="/playground" class="btn btn-ghost-dark">打开 Playground</a>
+        </div>
 
-    <div class="relative min-w-0">
-      <div
-        class="relative overflow-hidden rounded-2xl border border-line-dark bg-ink-900 shadow-panel"
-      >
-        <div class="flex items-center gap-3 border-b border-line-dark px-4 py-3">
+        <button
+          type="button"
+          (click)="copyInstall()"
+          class="group pressable mt-5 inline-flex max-w-full items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] py-2 pr-2 pl-4 font-mono text-xs text-white/65 backdrop-blur transition-all duration-300 hover:border-cobalt-glow/50 hover:bg-white/[0.06] sm:text-[13px]"
+          title="复制安装命令"
+        >
+          <span class="text-ember-glow">$</span>
+          <span class="truncate">{{ installCmd }}</span>
           <span
-            class="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wide text-blue-glow"
+            class="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-white/50 transition-colors duration-300 group-hover:border-cobalt-glow/40 group-hover:text-cobalt-glow"
           >
-            <span
-              class="inline-block size-2 rounded-full bg-green animate-live"
-              aria-hidden="true"
-            ></span>
-            LIVE · agent → renderer
+            @if (copied()) {
+              <svg
+                viewBox="0 0 16 16"
+                class="size-3.5 text-jade-glow"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3 8.5l3.5 3.5L13 5" />
+              </svg>
+              <span class="text-jade-glow">已复制</span>
+            } @else {
+              <svg
+                viewBox="0 0 16 16"
+                class="size-3.5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="5" y="5" width="8" height="8" rx="1.5" />
+                <path d="M3 11V3.5A.5.5 0 0 1 3.5 3H11" />
+              </svg>
+              <span>复制</span>
+            }
           </span>
-          <span class="hidden font-mono text-xs text-ink-faint sm:inline">flight-demo · v1.0</span>
-          <span class="ml-auto font-mono text-xs tabular-nums text-ink-faint"
-            >{{ step() }}/{{ scenario.messages.length }}</span
-          >
-          <div class="flex gap-1.5">
-            <button
-              type="button"
-              (click)="togglePlay()"
-              class="pressable inline-flex items-center gap-1 rounded-md border border-line-dark bg-ink-800/70 px-2.5 py-1 font-mono text-xs text-ink-faint transition-colors duration-300 hover:border-blue-bright hover:text-white"
-            >
-              {{ playing() ? '暂停' : '播放' }}
-            </button>
-            <button
-              type="button"
-              (click)="replay()"
-              class="pressable inline-flex items-center gap-1 rounded-md border border-line-dark bg-ink-800/70 px-2.5 py-1 font-mono text-xs text-ink-faint transition-colors duration-300 hover:border-blue-bright hover:text-white"
-            >
-              重播
-            </button>
-          </div>
+        </button>
+
+        <div class="mt-9">
+          <p class="font-mono text-[10px] font-semibold tracking-[0.2em] text-white/35 uppercase">
+            一次生成 · 处处渲染
+          </p>
+          <ul class="mt-3 flex flex-wrap gap-1.5">
+            @for (r of renderers; track r.name) {
+              <li
+                class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs font-medium text-white/60"
+              >
+                <span
+                  class="inline-block size-1.5 rounded-full {{ r.dot }}"
+                  aria-hidden="true"
+                ></span
+                >{{ r.name }}
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-enter relative min-w-0">
+        <div
+          class="pointer-events-none absolute -inset-10 -z-10 rounded-[3rem] bg-gradient-to-tr from-ember/20 via-transparent to-cobalt/25 blur-3xl"
+          aria-hidden="true"
+        ></div>
+        <div
+          class="animate-orbit pointer-events-none absolute -top-20 -right-20 -z-10 hidden size-72 rounded-full border border-dashed border-white/10 lg:block"
+          aria-hidden="true"
+        ></div>
+
+        <div
+          class="animate-float absolute -top-5 -right-3 z-10 hidden items-center gap-2 rounded-xl border border-white/12 bg-ink-800/90 px-3 py-2 font-mono text-[11px] text-white/65 shadow-panel backdrop-blur sm:inline-flex"
+        >
+          <span
+            class="inline-block size-1.5 rounded-full bg-cobalt-bright"
+            aria-hidden="true"
+          ></span>
+          <span>&#123;"@path": "/outbound/price"&#125;</span>
+        </div>
+        <div
+          class="animate-float absolute -bottom-5 -left-3 z-10 hidden items-center gap-2 rounded-xl border border-white/12 bg-ink-800/90 px-3 py-2 font-mono text-[11px] text-white/65 shadow-panel backdrop-blur [animation-delay:-3s] sm:inline-flex"
+        >
+          <span class="inline-block size-1.5 rounded-full bg-ember" aria-hidden="true"></span>
+          <span>native · Angular</span>
         </div>
 
         <div
-          #logBox
-          class="dark-scroll h-44 overflow-y-auto border-b border-line-dark bg-ink-950/80 px-4 py-3"
-          aria-live="polite"
-          [attr.aria-label]="'协议消息流，已发送 ' + step() + ' 条'"
+          class="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-900/80 shadow-panel backdrop-blur-xl"
         >
-          @if (step() === 0) {
-            <p class="font-mono text-xs text-ink-faint">
-              等待消息流<span class="animate-caret text-blue-glow">▍</span>
-            </p>
-          }
-          @for (entry of log(); track entry.index) {
-            <div class="mb-1.5 flex items-start gap-2 font-mono text-xs leading-relaxed">
-              <span class="mt-px shrink-0 tabular-nums text-ink-faint">{{
-                entry.index < 10 ? '0' + entry.index : entry.index
-              }}</span>
-              <span class="shrink-0 rounded border px-1.5 py-px text-xs {{ entry.color }}">{{
-                entry.type
-              }}</span>
-              <span class="min-w-0 truncate text-white/50">{{ entry.json }}</span>
-            </div>
-          }
-        </div>
+          <div
+            class="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+            aria-hidden="true"
+          ></div>
 
-        <div class="p-4 sm:p-5">
-          <!-- Fixed min-h-88 prevents page-wide layout shifts (CLS) as steps 1..5 stream in -->
-          <div class="a2ui-frame min-h-88 rounded-xl bg-white p-4 sm:p-5">
-            @if (step() < 2) {
-              <div class="grid gap-3.5" aria-hidden="true">
-                <div class="h-6 w-36 animate-pulse rounded-md bg-mist"></div>
-                <div class="grid gap-3 rounded-xl border border-line-cool/70 p-4">
-                  <div class="flex items-center justify-between">
-                    <div class="grid gap-1.5">
-                      <div class="h-4 w-28 animate-pulse rounded bg-mist"></div>
-                      <div class="h-3 w-36 animate-pulse rounded bg-mist/80"></div>
-                    </div>
-                    <div class="h-5 w-12 animate-pulse rounded bg-mist"></div>
-                  </div>
-                  <div class="h-px bg-line-cool/60"></div>
-                  <div class="flex items-center justify-between">
-                    <div class="grid gap-1.5">
-                      <div class="h-4 w-28 animate-pulse rounded bg-mist"></div>
-                      <div class="h-3 w-36 animate-pulse rounded bg-mist/80"></div>
-                    </div>
-                    <div class="h-5 w-12 animate-pulse rounded bg-mist"></div>
-                  </div>
-                </div>
-                <div class="grid gap-3 rounded-xl border border-line-cool/70 p-4">
-                  <div class="h-3.5 w-16 animate-pulse rounded bg-mist"></div>
-                  <div class="h-4 w-full animate-pulse rounded-full bg-mist"></div>
-                  <div class="h-4 w-full animate-pulse rounded-full bg-mist"></div>
-                </div>
-                <div class="h-9 w-24 animate-pulse rounded-lg bg-blue/20"></div>
+          <div class="flex items-center gap-3 border-b border-white/8 px-4 py-3.5 sm:px-5">
+            <div class="hidden gap-1.5 sm:flex" aria-hidden="true">
+              <span class="inline-block size-2.5 rounded-full bg-ember/80"></span>
+              <span class="inline-block size-2.5 rounded-full bg-saffron/80"></span>
+              <span class="inline-block size-2.5 rounded-full bg-jade/80"></span>
+            </div>
+            <span
+              class="inline-flex items-center gap-2 font-mono text-[11px] font-semibold tracking-[0.12em] whitespace-nowrap text-white/75 sm:ml-1"
+            >
+              <span
+                class="inline-block size-1.5 rounded-full bg-jade animate-live"
+                aria-hidden="true"
+              ></span>
+              <span class="sm:hidden">LIVE</span>
+              <span class="hidden sm:inline">LIVE · agent → renderer</span>
+            </span>
+            <span class="ml-auto hidden font-mono text-[11px] text-white/35 sm:inline"
+              >flight-demo · v1.0</span
+            >
+            <span class="font-mono text-[11px] tabular-nums text-white/45"
+              >{{ step() }}/{{ scenario.messages.length }}</span
+            >
+            <div class="flex gap-1">
+              <button
+                type="button"
+                (click)="togglePlay()"
+                [attr.aria-label]="playing() ? '暂停消息流' : '播放消息流'"
+                [attr.title]="playing() ? '暂停' : '播放'"
+                class="pressable inline-flex size-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/60 transition-colors duration-300 hover:border-white/25 hover:text-white"
+              >
+                @if (playing()) {
+                  <svg viewBox="0 0 16 16" class="size-3 fill-current" aria-hidden="true">
+                    <rect x="3.5" y="2.5" width="3" height="11" rx="1" />
+                    <rect x="9.5" y="2.5" width="3" height="11" rx="1" />
+                  </svg>
+                } @else {
+                  <svg viewBox="0 0 16 16" class="size-3 fill-current" aria-hidden="true">
+                    <path d="M4 2.5v11l9-5.5-9-5.5z" />
+                  </svg>
+                }
+              </button>
+              <button
+                type="button"
+                (click)="replay()"
+                aria-label="重播消息流"
+                title="重播"
+                class="pressable inline-flex size-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white/60 transition-colors duration-300 hover:border-white/25 hover:text-white"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  class="size-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 8a5.5 5.5 0 1 0 1.8-4.1" />
+                  <path d="M2.5 2.5v3.5H6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div
+            #logBox
+            class="dark-scroll h-40 overflow-y-auto border-b border-white/8 bg-ink-950/70 px-4 py-3 sm:px-5"
+            aria-live="polite"
+            [attr.aria-label]="'协议消息流，已发送 ' + step() + ' 条'"
+          >
+            @if (step() === 0) {
+              <p class="font-mono text-xs text-white/35">
+                等待消息流<span class="animate-caret text-ember-glow">▍</span>
+              </p>
+            }
+            @for (entry of log(); track entry.index) {
+              <div class="mb-1.5 flex items-start gap-2 font-mono text-[11px] leading-relaxed">
+                <span class="w-5 shrink-0 tabular-nums text-white/25">{{
+                  entry.index < 10 ? '0' + entry.index : entry.index
+                }}</span>
+                <span
+                  class="shrink-0 rounded-md border px-1.5 py-px text-[10px] {{ entry.color }}"
+                  >{{ entry.type }}</span
+                >
+                <span class="min-w-0 truncate text-white/40">{{ entry.json }}</span>
               </div>
-            } @else {
-              <a2ui-v09-surface surfaceId="flight-demo" />
             }
           </div>
-          <p class="mt-3 text-center font-mono text-xs text-ink-faint">
-            上方界面由 &#64;a2ui/angular 渲染器绘制 · 拖动滑块试试本地数据绑定
-          </p>
+
+          <div class="p-4 sm:p-5">
+            <!-- Fixed min-h-88 prevents page-wide layout shifts (CLS) as steps 1..5 stream in -->
+            <div
+              class="a2ui-frame relative min-h-88 overflow-hidden rounded-2xl bg-white p-4 text-ink shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)] sm:p-5"
+            >
+              @if (step() < 2) {
+                <div class="grid gap-3.5" aria-hidden="true">
+                  <div class="h-6 w-36 animate-pulse rounded-md bg-mist"></div>
+                  <div class="grid gap-3 rounded-xl border border-line-cool/70 p-4">
+                    <div class="flex items-center justify-between">
+                      <div class="grid gap-1.5">
+                        <div class="h-4 w-28 animate-pulse rounded bg-mist"></div>
+                        <div class="h-3 w-36 animate-pulse rounded bg-mist/80"></div>
+                      </div>
+                      <div class="h-5 w-12 animate-pulse rounded bg-mist"></div>
+                    </div>
+                    <div class="h-px bg-line-cool/60"></div>
+                    <div class="flex items-center justify-between">
+                      <div class="grid gap-1.5">
+                        <div class="h-4 w-28 animate-pulse rounded bg-mist"></div>
+                        <div class="h-3 w-36 animate-pulse rounded bg-mist/80"></div>
+                      </div>
+                      <div class="h-5 w-12 animate-pulse rounded bg-mist"></div>
+                    </div>
+                  </div>
+                  <div class="grid gap-3 rounded-xl border border-line-cool/70 p-4">
+                    <div class="h-3.5 w-16 animate-pulse rounded bg-mist"></div>
+                    <div class="h-4 w-full animate-pulse rounded-full bg-mist"></div>
+                    <div class="h-4 w-full animate-pulse rounded-full bg-mist"></div>
+                  </div>
+                  <div class="h-9 w-24 animate-pulse rounded-lg bg-cobalt/15"></div>
+                </div>
+              } @else {
+                @for (key of [renderKey()]; track key) {
+                  <a2ui-v09-surface surfaceId="flight-demo" />
+                }
+              }
+            </div>
+            <p
+              class="mt-3 flex items-center justify-center gap-2 text-center font-mono text-[11px] text-white/35"
+            >
+              <span class="inline-block size-1 rounded-full bg-ember" aria-hidden="true"></span>
+              上方界面由 &#64;a2ui/angular 渲染器绘制 · 拖动滑块试试本地数据绑定
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="relative border-y border-line-warm bg-white/75 backdrop-blur-xs" appReveal="fade">
-    <dl
-      #statsBox
-      class="mx-auto grid max-w-7xl grid-cols-2 divide-line-warm border-line-warm px-4 sm:px-6 [&>div]:border-line-warm md:grid-cols-4 md:divide-x [&>div:nth-child(2n)]:border-l [&>div:nth-child(n+3)]:border-t md:[&>div:nth-child(n+3)]:border-t-0"
-    >
+  <div class="relative border-t border-white/8 bg-white/[0.02]">
+    <dl #statsBox class="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-6 md:grid-cols-4">
       @for (s of stats; track s.label; let i = $index) {
         <div
-          class="flex flex-col items-center gap-1 px-4 py-6 text-center transition-colors duration-300 hover:bg-blue-tint/35"
+          class="group flex flex-col gap-1 border-white/8 px-2 py-7 sm:px-6 md:border-t-0 md:border-l md:first:border-l-0"
+          [class.border-t]="i >= 2"
         >
-          <dt class="order-2 text-sm font-semibold text-ink">{{ s.label }}</dt>
-          <dd class="order-1 font-display text-3xl font-bold tabular-nums text-blue sm:text-4xl">
+          <dt class="order-2 text-sm font-semibold text-white/80">{{ s.label }}</dt>
+          <dd
+            class="order-1 font-display text-4xl font-bold tabular-nums text-white transition-colors duration-300 group-hover:text-ember-glow sm:text-5xl"
+          >
             {{ statValues()[i] }}
           </dd>
-          <dd class="order-3 font-mono text-xs text-ink-mute">{{ s.detail }}</dd>
+          <dd class="order-3 font-mono text-[11px] leading-relaxed text-white/35">
+            {{ s.detail }}
+          </dd>
         </div>
       }
     </dl>

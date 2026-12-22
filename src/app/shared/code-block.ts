@@ -4,37 +4,43 @@ import { highlight } from '../core/highlight';
 @Component({
   selector: 'app-code',
   template: `
-    <div class="code-panel overflow-hidden rounded-xl border border-line-dark shadow-panel">
+    <div
+      class="code-panel overflow-hidden rounded-2xl border border-white/10 shadow-panel ring-1 ring-white/5"
+    >
       <div
-        class="flex items-center justify-between gap-3 border-b border-white/6 bg-ink-900 px-3.5 py-2 sm:py-1.5"
+        class="flex items-center justify-between gap-3 border-b border-white/8 bg-white/[0.03] px-4 py-2.5"
       >
-        <span class="flex min-w-0 items-center gap-2">
-          <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-blue-glow/60" aria-hidden="true"></span>
-          <span class="truncate font-mono text-xs tracking-wide text-ink-faint">{{
+        <span class="flex min-w-0 items-center gap-2.5">
+          <span class="flex gap-1" aria-hidden="true">
+            <span class="size-1.5 rounded-full bg-ember/70"></span>
+            <span class="size-1.5 rounded-full bg-saffron/70"></span>
+            <span class="size-1.5 rounded-full bg-jade/70"></span>
+          </span>
+          <span class="truncate font-mono text-[11px] tracking-wide text-white/45">{{
             label() || lang()
           }}</span>
         </span>
         <span class="flex shrink-0 items-center gap-2.5">
           @if (lines() > 1) {
-            <span class="hidden font-mono text-[11px] tabular-nums text-ink-faint/45 sm:inline"
+            <span class="hidden font-mono text-[10px] tabular-nums text-white/25 sm:inline"
               >{{ lines() }} 行</span
             >
           }
           @if (label()) {
             <span
-              class="rounded bg-white/4 px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ink-faint/65"
+              class="rounded-md border border-white/8 bg-white/5 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-white/40 uppercase"
               >{{ lang() }}</span
             >
           }
           <button
             type="button"
             (click)="copy()"
-            class="pressable inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/3 px-2.5 py-1 font-mono text-xs leading-none text-ink-faint transition-colors duration-300 hover:border-blue-bright/60 hover:text-blue-glow"
+            class="pressable inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 font-mono text-[11px] leading-none text-white/50 transition-colors duration-300 hover:border-ember/50 hover:text-ember-glow"
           >
             @if (copied()) {
               <svg
                 viewBox="0 0 16 16"
-                class="h-3.5 w-3.5 text-[#7ee2a8]"
+                class="h-3.5 w-3.5 text-jade-glow"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="2"
@@ -44,7 +50,7 @@ import { highlight } from '../core/highlight';
               >
                 <path d="m3 8.5 3.2 3.2L13 5" />
               </svg>
-              <span class="text-[#7ee2a8]">已复制</span>
+              <span class="text-jade-glow">已复制</span>
             } @else {
               <svg
                 viewBox="0 0 16 16"
@@ -67,7 +73,7 @@ import { highlight } from '../core/highlight';
         </span>
       </div>
       <pre
-        class="dark-scroll max-h-128 overflow-auto p-4 text-xs leading-relaxed sm:text-sm"
+        class="dark-scroll max-h-128 overflow-auto p-4 text-xs leading-relaxed sm:p-5 sm:text-[13px]"
       ><code [innerHTML]="html()"></code></pre>
     </div>
   `,

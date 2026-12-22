@@ -12,18 +12,17 @@ import {
 import { RouterLink } from '@angular/router';
 import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
 import { SCENARIOS, messageType } from '../core/scenarios';
-import { RevealDirective } from '../shared/reveal.directive';
 
 const TYPE_COLOR: Record<string, string> = {
-  createSurface: 'bg-blue-bright/15 text-blue-glow border-blue-bright/30',
+  createSurface: 'bg-cobalt-bright/15 text-cobalt-glow border-cobalt-bright/30',
   updateComponents: 'bg-white/8 text-white/85 border-white/20',
-  updateDataModel: 'bg-green/15 text-[#7ee2a8] border-green/30',
-  deleteSurface: 'bg-red/15 text-[#ff8a80] border-red/30',
+  updateDataModel: 'bg-jade/15 text-jade-glow border-jade/30',
+  deleteSurface: 'bg-ember/15 text-ember-glow border-ember/30',
 };
 
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, SurfaceComponent, RevealDirective],
+  imports: [RouterLink, SurfaceComponent],
   templateUrl: './hero.html',
 })
 export class Hero implements AfterViewInit, OnDestroy {
@@ -32,6 +31,7 @@ export class Hero implements AfterViewInit, OnDestroy {
 
   protected readonly scenario = SCENARIOS[0];
   protected readonly step = signal(0);
+  protected readonly renderKey = signal(0);
   protected readonly playing = signal(true);
   protected readonly copied = signal(false);
   protected readonly installCmd = 'bun add @a2ui/angular @a2ui/web_core';
@@ -44,12 +44,12 @@ export class Hero implements AfterViewInit, OnDestroy {
     })),
   );
   protected readonly renderers = [
-    { name: 'React', dot: 'bg-blue-bright' },
-    { name: 'Angular', dot: 'bg-red' },
-    { name: 'Lit', dot: 'bg-blue-glow' },
-    { name: 'Flutter', dot: 'bg-blue' },
-    { name: 'SwiftUI', dot: 'bg-amber' },
-    { name: 'Compose', dot: 'bg-green' },
+    { name: 'React', dot: 'bg-cobalt-bright' },
+    { name: 'Angular', dot: 'bg-ember' },
+    { name: 'Lit', dot: 'bg-cobalt-glow' },
+    { name: 'Flutter', dot: 'bg-cobalt' },
+    { name: 'SwiftUI', dot: 'bg-saffron' },
+    { name: 'Compose', dot: 'bg-jade' },
   ];
   protected readonly stats = [
     {
@@ -161,6 +161,9 @@ export class Hero implements AfterViewInit, OnDestroy {
     if (current < total) {
       this.renderer.processMessages([structuredClone(this.scenario.messages[current])]);
       this.step.set(current + 1);
+      // The renderer resolves a container's children when it first renders; remounting
+      // the surface after each message lets newly streamed components appear.
+      this.renderKey.update((k) => k + 1);
       this.schedule(current === 0 ? 600 : 900);
     } else {
       this.timer = setTimeout(() => {

@@ -10,7 +10,7 @@ import { ensureA2uiSetup } from './a2ui-setup';
 
 export interface SurfaceDemoProps {
   messages: Record<string, unknown>[];
-  resetKey?: number;
+  resetKey?: number | string;
   onAction?: (action: Record<string, unknown>) => void;
 }
 
@@ -21,7 +21,7 @@ export function SurfaceDemo({ messages, resetKey = 0, onAction }: SurfaceDemoPro
   const processorRef = useRef<MessageProcessor<ReactCatalogComponent> | null>(null);
   const subsRef = useRef<Subscription[]>([]);
   const processedRef = useRef(0);
-  const lastResetRef = useRef<number | null>(null);
+  const lastResetRef = useRef<number | string | null>(null);
   const onActionRef = useRef(onAction);
   onActionRef.current = onAction;
 

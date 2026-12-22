@@ -55,6 +55,7 @@ src/app/
 ## 已知事项
 
 - `pnpm-workspace.yaml` 固定 `virtualStoreType: project`：pnpm 12.30 默认的全局虚拟存储会把 `node_modules` 链接到项目目录之外，Angular 构建解析 `@fontsource-variable/*` 的相对字体 URL 时会失败。
+- `pnpm-workspace.yaml` 通过 `overrides` 把 `zod` 固定为 `3.25.76`：`@a2ui/web_core` 0.19.0 的 `GenericBinder` 仍按 Zod 3 的 `_def.typeName` 识别 schema，在 Zod 4 下数据绑定与子组件引用会被误判为静态值（界面只显示原始 `{"@path": ...}` 对象）。等上游完成 Zod 4 适配后再移除该覆盖。
 - `react`、`react-dom`、`scheduler`、`validate-color` 为 CommonJS 依赖，已在 `angular.json` 的 `allowedCommonJsDependencies` 中登记，避免构建警告并明确优化边界。
 - 中文字体 `@fontsource-variable/noto-sans-sc` 按 unicode-range 分成 101 个 woff2 分片，`dist` 体积较大属正常现象；浏览器只下载页面实际用到的分片。
 

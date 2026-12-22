@@ -204,7 +204,7 @@ export function Playground({ scenarios, onStream, onVisibility }: PlaygroundProp
   }, [activeMessages, step]);
 
   return (
-    <div className="flex h-full flex-col gap-4 rounded-2xl border border-line-cool bg-white p-5 shadow-lift">
+    <div className="flex h-full flex-col gap-4 rounded-[1.75rem] border border-line-warm bg-white p-5 shadow-card">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="font-display text-base font-bold text-ink">消息控制台</h3>
         <Badge variant="info">{activeScenarioName}</Badge>
@@ -224,7 +224,7 @@ export function Playground({ scenarios, onStream, onVisibility }: PlaygroundProp
 
       <div className="h-1.5 overflow-hidden rounded-full bg-mist">
         <div
-          className="h-full w-full origin-left rounded-full bg-blue transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          className="h-full w-full origin-left rounded-full bg-gradient-to-r from-ember to-saffron transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{ transform: `scaleX(${progress / 100})` }}
         />
       </div>
@@ -381,7 +381,7 @@ export function Playground({ scenarios, onStream, onVisibility }: PlaygroundProp
             onChange={(e) => setEditorText(e.target.value)}
             spellCheck={false}
             aria-label="A2UI 消息 JSON 编辑器"
-            className="dark-scroll h-80 w-full resize-y rounded-lg border border-line-dark bg-ink-950 p-3 font-mono text-xs leading-relaxed text-[#d7e2f4] outline-none focus-visible:ring-2 focus-visible:ring-blue/60"
+            className="dark-scroll h-80 w-full resize-y rounded-xl border border-line-dark bg-ink-950 p-3 font-mono text-xs leading-relaxed text-[#dbe4f0] outline-none focus-visible:ring-2 focus-visible:ring-blue/60"
           />
           {editorError && (
             <div
