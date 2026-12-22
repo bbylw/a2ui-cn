@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  OnDestroy,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
 import { ActionLogService } from '../core/action-log.service';
 import { SCENARIOS } from '../core/scenarios';
@@ -116,6 +124,7 @@ import { RevealDirective } from '../shared/reveal.directive';
 
         <div
           class="mt-5 overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-950 p-5 shadow-panel sm:p-6"
+          [class.action-flash]="logFlash()"
           appReveal="220"
         >
           <div class="flex flex-wrap items-center gap-3">
@@ -177,6 +186,9 @@ export class DualRenderer implements AfterViewInit, OnDestroy {
   private readonly resetToken = signal(0);
   // The Angular surface host must not mount before processMessages() creates it.
   protected readonly ready = signal(false);
+  protected readonly logFlash = signal(false);
+  private lastActionId = 0;
+  private flashTimer?: ReturnType<typeof setTimeout>;
 
   protected readonly reactProps = computed(() => ({
     messages: structuredClone(this.scenario.messages),
@@ -184,12 +196,26 @@ export class DualRenderer implements AfterViewInit, OnDestroy {
     onAction: (action: Record<string, unknown>) => this.actionLog.add(action, 'react'),
   }));
 
+  constructor() {
+    this.lastActionId = this.actionLog.entries()[0]?.id ?? 0;
+    effect(() => {
+      const latest = this.actionLog.entries()[0];
+      if (!latest || latest.id <= this.lastActionId) return;
+      this.lastActionId = latest.id;
+      if (latest.surfaceId !== 'restaurant-demo') return;
+      this.logFlash.set(true);
+      clearTimeout(this.flashTimer);
+      this.flashTimer = setTimeout(() => this.logFlash.set(false), 1400);
+    });
+  }
+
   ngAfterViewInit(): void {
     this.renderer.processMessages(structuredClone(this.scenario.messages));
     this.ready.set(true);
   }
 
   ngOnDestroy(): void {
+    clearTimeout(this.flashTimer);
     this.renderer.processMessages([
       { version: '1.0', deleteSurface: { surfaceId: 'restaurant-demo' } },
     ]);

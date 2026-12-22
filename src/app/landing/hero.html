@@ -306,12 +306,45 @@
                 }
               }
             </div>
-            <p
-              class="mt-3 flex items-center justify-center gap-2 text-center font-mono text-[11px] text-white/35"
-            >
-              <span class="inline-block size-1 rounded-full bg-ember" aria-hidden="true"></span>
-              上方界面由 &#64;a2ui/angular 渲染器绘制 · 拖动滑块试试本地数据绑定
-            </p>
+            <div class="mt-3 min-h-14">
+              @if (lastAction(); as action) {
+                <div
+                  class="animate-rise rounded-xl border border-saffron/25 bg-saffron/[0.07] px-3 py-2 font-mono text-[11px] text-white/65"
+                  role="status"
+                  aria-live="polite"
+                >
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span
+                      class="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-saffron/15 px-2 py-0.5 font-semibold text-saffron"
+                    >
+                      <span
+                        class="inline-block size-1.5 rounded-full bg-saffron animate-live"
+                        aria-hidden="true"
+                      ></span>
+                      action 已回传
+                    </span>
+                    <span class="font-semibold text-white">{{ action.name }}</span>
+                    <span class="hidden text-white/35 sm:inline"
+                      >← {{ action.sourceComponentId }}</span
+                    >
+                    <span class="ml-auto shrink-0 tabular-nums text-white/30">{{
+                      action.timestamp.slice(11, 19)
+                    }}</span>
+                  </div>
+                  <p class="mt-1 truncate text-white/45">
+                    {{ '{' }}{{ formatContext(action.context) }}{{ '}' }}
+                  </p>
+                </div>
+              } @else {
+                <p
+                  class="flex min-h-14 items-center justify-center gap-2 text-center font-mono text-[11px] text-white/35"
+                >
+                  <span class="inline-block size-1 rounded-full bg-ember" aria-hidden="true"></span>
+                  上方界面由 &#64;a2ui/angular 渲染器绘制 · 拖动滑块试试本地数据绑定 ·
+                  点击「确认预订」回传 action
+                </p>
+              }
+            </div>
           </div>
         </div>
       </div>

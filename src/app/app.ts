@@ -8,11 +8,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ActionToast } from './shared/action-toast';
 import { CommandPalette } from './shared/command-palette';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommandPalette],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommandPalette, ActionToast],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

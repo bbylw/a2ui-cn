@@ -1,4 +1,4 @@
-import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
 import { ActionLogService } from '../core/action-log.service';
@@ -125,6 +125,7 @@ interface StreamState {
 
             <section
               class="overflow-hidden rounded-[1.75rem] border border-white/10 bg-ink-950 p-5 shadow-panel sm:p-6"
+              [class.action-flash]="logFlash()"
             >
               <div class="flex flex-wrap items-center gap-3">
                 <span class="inline-block size-2 rounded-full bg-saffron" aria-hidden="true"></span>
@@ -209,10 +210,25 @@ export class PlaygroundPage implements OnDestroy {
   // whenever another message arrives to reveal newly streamed components.
   protected readonly surfaceKey = computed(() => `${this.resetToken()}:${this.processed().length}`);
 
+  protected readonly logFlash = signal(false);
   private activeSurfaceId: string | null = null;
   private lastToken = -1;
   private lastScenario = '';
   private lastCount = 0;
+  private lastActionId = 0;
+  private flashTimer?: ReturnType<typeof setTimeout>;
+
+  constructor() {
+    this.lastActionId = this.actionLog.entries()[0]?.id ?? 0;
+    effect(() => {
+      const latest = this.actionLog.entries()[0];
+      if (!latest || latest.id <= this.lastActionId) return;
+      this.lastActionId = latest.id;
+      this.logFlash.set(true);
+      clearTimeout(this.flashTimer);
+      this.flashTimer = setTimeout(() => this.logFlash.set(false), 1400);
+    });
+  }
 
   protected readonly reactPreviewProps = computed(() => ({
     messages: structuredClone(this.processed()),
@@ -230,6 +246,7 @@ export class PlaygroundPage implements OnDestroy {
   };
 
   ngOnDestroy(): void {
+    clearTimeout(this.flashTimer);
     if (this.activeSurfaceId) {
       this.renderer.processMessages([
         { version: '1.0', deleteSurface: { surfaceId: this.activeSurfaceId } },

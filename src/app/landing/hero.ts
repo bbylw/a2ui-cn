@@ -11,6 +11,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { A2uiRendererService, SurfaceComponent } from '@a2ui/angular';
+import { ActionLogService } from '../core/action-log.service';
+import { formatContext } from '../core/format';
 import { SCENARIOS, messageType } from '../core/scenarios';
 
 const TYPE_COLOR: Record<string, string> = {
@@ -27,6 +29,7 @@ const TYPE_COLOR: Record<string, string> = {
 })
 export class Hero implements AfterViewInit, OnDestroy {
   private readonly renderer = inject(A2uiRendererService);
+  protected readonly actionLog = inject(ActionLogService);
   private readonly logBox = viewChild<ElementRef<HTMLElement>>('logBox');
 
   protected readonly scenario = SCENARIOS[0];
@@ -35,6 +38,16 @@ export class Hero implements AfterViewInit, OnDestroy {
   protected readonly playing = signal(true);
   protected readonly copied = signal(false);
   protected readonly installCmd = 'bun add @a2ui/angular @a2ui/web_core';
+  private readonly actionBaseline = signal(0);
+  protected readonly lastAction = computed(() => {
+    const baseline = this.actionBaseline();
+    return (
+      this.actionLog
+        .entries()
+        .find((entry) => entry.surfaceId === 'flight-demo' && entry.id > baseline) ?? null
+    );
+  });
+  protected readonly formatContext = formatContext;
   protected readonly log = computed(() =>
     this.scenario.messages.slice(0, this.step()).map((m, i) => ({
       index: i + 1,
@@ -70,6 +83,7 @@ export class Hero implements AfterViewInit, OnDestroy {
   private destroyed = false;
 
   constructor() {
+    this.actionBaseline.set(this.actionLog.entries()[0]?.id ?? 0);
     effect(() => {
       this.step();
       const el = this.logBox()?.nativeElement;
@@ -134,6 +148,7 @@ export class Hero implements AfterViewInit, OnDestroy {
     this.renderer.processMessages([
       { version: '1.0', deleteSurface: { surfaceId: 'flight-demo' } },
     ]);
+    this.actionBaseline.set(this.actionLog.entries()[0]?.id ?? 0);
     this.step.set(0);
     this.playing.set(true);
     this.schedule(400);

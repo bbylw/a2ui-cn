@@ -96,6 +96,7 @@
   --animate-float: float 7s ease-in-out infinite;
   --animate-orbit: orbit 32s linear infinite;
   --animate-shimmer: shimmer 2.6s linear infinite;
+  --animate-toast: toast-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes caret {
@@ -165,6 +166,36 @@
 @keyframes marquee {
   to {
     transform: translateX(-50%);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+@keyframes action-flash {
+  0% {
+    box-shadow:
+      0 0 0 1px rgb(242 179 61 / 0.55),
+      0 0 48px -8px rgb(242 179 61 / 0.45);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgb(242 179 61 / 0),
+      0 0 48px -8px rgb(242 179 61 / 0);
   }
 }
 
@@ -566,6 +597,15 @@ body {
 }
 .marquee:hover .marquee-track {
   animation-play-state: paused;
+}
+
+/* ---------- action feedback ---------- */
+.toast-timer {
+  transform-origin: left center;
+  animation: toast-timer 3.6s linear forwards;
+}
+.action-flash {
+  animation: action-flash 1.4s ease-out both;
 }
 
 /* ---------- code ---------- */
@@ -1115,9 +1155,14 @@ body {
   .animate-live,
   .animate-float,
   .animate-orbit,
-  .animate-shimmer {
+  .animate-shimmer,
+  .animate-toast,
+  .action-flash {
     animation: none !important;
     transform: none !important;
+  }
+  .toast-timer {
+    animation: none !important;
   }
   .marquee-track {
     animation: none !important;
